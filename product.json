@@ -1,0 +1,79 @@
+{
+  "name": "sheetmorph",
+  "display_name": "SheetMorph",
+  "short_description": "Offline workbook inventory and explicit balance checks",
+  "default_prompt": "Use $sheetmorph to inventory this authorized local workbook offline.",
+  "allow_implicit_invocation": false,
+  "keywords": ["spreadsheet", "xlsx", "csv", "accounting", "offline", "inventory"],
+  "repo": "QidarSarhan/sheetmorph",
+  "facts": {
+    "scripts": {"value": 1, "label": "standard-library script"},
+    "dependencies": {"value": 0, "label": "runtime dependencies"}
+  },
+  "pipeline": [
+    {"title": "Confirm authority", "detail": "Require ownership and separate sensitive-data confirmations before reading."},
+    {"title": "Inventory locally", "detail": "Read bounded CSV or XLSX; retain hashes and mark every XLSX formula unresolved."},
+    {"title": "Check explicit equations", "detail": "Use explicitly mapped CSV amounts; report each difference without correction."},
+    {"title": "Report limits", "detail": "Write local reports and reject unsupported workflows."}
+  ],
+  "limits": [
+    "No formula interpretation, business-rule YAML, circular-reference detection, human rule review or decision ledger. CSV fields are literal text.",
+    "No schema inference, transliteration, Laravel/Odoo code or framework tests, migration, database writes, credentials, Google API, invoices, signatures, QR or ETA compliance.",
+    "No XLS, protected/encrypted, macro/active-content or externally linked workbooks. All inputs require sensitive-data confirmation; no PII detection or anonymization. File checks do not prove safety.",
+    "No runtime, compatibility, accuracy, performance or usability measurement in this sandbox. Arithmetic balance does not prove correctness. Temporary name has a documented collision; no publication before review and naming decisions."
+  ],
+  "evidence": {
+    "formula_inventory": {
+      "claim": "XLSX formulas remain unresolved and make inspect return exit code 3 (incomplete inventory).",
+      "sources": ["skills/sheetmorph/references/contracts.md", "skills/sheetmorph/scripts/sheetmorph.py"],
+      "test": "tests/test_requirements.py::Requirements::test_fr14_incomplete_formulas_are_visible_with_exit_and_log"
+    },
+    "run_log": {
+      "claim": "run.log contains only the exit-code line: sheetmorph: exit <code> followed by a newline; reports may contain sensitive source material.",
+      "sources": ["skills/sheetmorph/references/contracts.md", "skills/sheetmorph/scripts/sheetmorph.py"],
+      "test": "tests/test_requirements.py::Requirements::test_nfr10_logs_exclude_cell_contents"
+    },
+    "fresh_output": {
+      "claim": "Output directories must be new; existing directories are rejected without overwriting their contents.",
+      "sources": ["skills/sheetmorph/references/contracts.md", "skills/sheetmorph/scripts/sheetmorph.py"],
+      "test": "tests/test_requirements.py::Requirements::test_existing_output_directory_preserves_contents"
+    }
+  },
+  "limits_ar": [
+    "لا تفسير للصيغ ولا قواعد عمل بصيغة YAML ولا كشف المراجع الدائرية ولا مراجعة بشرية للقواعد ولا سجل قرارات. تُعامل حقول CSV على أنها نصوص حرفية.",
+    "لا استنتاج للمخطط (schema inference) ولا transliteration (نقل الأسماء من نظام كتابة إلى آخر) ولا توليد شيفرة Laravel/Odoo أو اختبارات للأطر، ولا يشمل النطاق الترحيل أو الكتابة في قواعد البيانات أو استخدام بيانات الاعتماد أو Google API أو الفواتير أو التوقيعات أو QR أو الامتثال لمصلحة الضرائب المصرية (ETA).",
+    "لا دعم لمصنفات XLS أو المصنفات المحمية أو المشفرة أو المحتوية على ماكرو أو محتوى نشط أو روابط خارجية. يلزم تأكيد البيانات الحساسة في جميع المدخلات. لا تكشف الأداة عن البيانات الشخصية (PII) ولا تُخفي هويتها. ولا تكفي فحوص الملفات لإثبات أمانها.",
+    "لا قياس للتشغيل أو التوافق أو الدقة أو الأداء أو سهولة الاستخدام في هذه البيئة. لا يثبت الاتزان الحسابي صحة النتائج. وهناك تصادم موثق للاسم المؤقت، لذا يتوقف النشر على المراجعة وحسم التسمية."
+  ],
+  "story": {
+    "problem": "Workbook structure and accounting assumptions need explicit review before migration.",
+    "gap": "The supplied study identifies unresolved extraction and migration risks; this draft addresses inventory and explicit arithmetic only.",
+    "solution": "SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.",
+    "value": [
+      {"title": "Trace the input", "detail": "Reports include before and after hashes and source row references for balance entries."},
+      {"title": "Expose uncertainty", "detail": "XLSX formulas remain unresolved and make inventory incomplete."},
+      {"title": "Keep decisions explicit", "detail": "No source correction, inferred accounting semantics or production migration."}
+    ],
+    "motivation": "Review the evidence before relying on the result."
+  },
+  "story_ar": {
+    "problem": "قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح.",
+    "gap": "تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه المسودة على الجرد والحساب وفق معادلات محددة صراحةً.",
+    "solution": "يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.",
+    "value": [
+      {"title": "تتبّع المدخلات", "detail": "تورد التقارير بصمة المدخل قبل التحليل وبعده، وتشير إلى الصفوف المعنية بفحص التوازن."},
+      {"title": "إظهار عدم اليقين", "detail": "تظل صيغ المصنف دون حل، ويظل الجرد ناقصًا إذا اشتمل المصنف عليها."},
+      {"title": "قرارات صريحة", "detail": "لا تصحح الأداة المصنف الأصلي، ولا تستنتج دلالات محاسبية، ولا تُجري ترحيلًا في بيئة الإنتاج."}
+    ],
+    "motivation": "راجع الدليل قبل الاعتماد على النتيجة."
+  },
+  "brand": {
+    "background": "#292526",
+    "surface": "#272222",
+    "primary": "#ff6b57",
+    "text": "#fbf7f2",
+    "muted": "#d9c9bf",
+    "accent": "#0891b2",
+    "family_line": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "sheetmorph",
+  "description": "SheetMorph: Offline workbook inventory and explicit balance checks",
+  "owner": {
+    "name": "SheetMorph contributors"
+  },
+  "plugins": [
+    {
+      "name": "sheetmorph",
+      "source": "./",
+      "description": "Offline workbook inventory and explicit balance checks"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">SheetMorph animated overview</title>
+<desc id="d">Offline workbook inventory and explicit balance checks. Stages: Confirm authority, Inventory locally, Check explicit equations, Report limits.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><style>
+.a{animation:rise .7s ease-out backwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pulse{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.a{animation:none}.pulse{animation:none}.dot{display:none}}
+</style></defs>
+<rect width="1280" height="480" fill="#0f172a"/>
+<rect x="64" y="56" width="96" height="8" rx="4" fill="#0891b2" class="pulse"/>
+<g class="a" style="animation-delay:.1s"><text x="64" y="140" font-size="72" font-weight="800" fill="#ffffff" text-anchor="start">SheetMorph</text>
+</g>
+<g class="a" style="animation-delay:.4s"><text x="64" y="188" font-size="28" font-weight="400" fill="#cbd5e1" text-anchor="start">Offline workbook inventory and explicit balance checks</text>
+</g>
+<g class="a" style="animation-delay:0.9s"><rect x="64" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="92" cy="280" r="14" fill="#0891b2"/><text x="92" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">1</text>
+<text x="116" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Confirm authority</text>
+<text x="84" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Require ownership and separate</text>
+<text x="84" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">sensitive-data confirmations</text>
+<text x="84" y="359" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">before reading.</text>
+</g>
+<g class="a" style="animation-delay:1.4s"><rect x="358" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="386" cy="280" r="14" fill="#0891b2"/><text x="386" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">2</text>
+<text x="410" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Inventory locally</text>
+<text x="378" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Read bounded CSV or XLSX;</text>
+<text x="378" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">retain hashes and mark every</text>
+<text x="378" y="359" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">XLSX formula unresolved.</text>
+</g>
+<g class="a" style="animation-delay:1.9s"><rect x="652" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="680" cy="280" r="14" fill="#0891b2"/><text x="680" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">3</text>
+<text x="704" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Check explicit</text>
+<text x="704" y="310" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">equations</text>
+<text x="672" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Use explicitly mapped CSV</text>
+<text x="672" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">amounts; report each difference</text>
+<text x="672" y="359" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">without correction.</text>
+</g>
+<g class="a" style="animation-delay:2.4s"><rect x="946" y="250" width="270" height="132" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<circle cx="974" cy="280" r="14" fill="#0891b2"/><text x="974" y="286" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">4</text>
+<text x="998" y="286" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Report limits</text>
+<text x="966" y="324" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">Write local reports and reject</text>
+<text x="966" y="342" font-size="13.5" font-weight="400" fill="#94a3b8" text-anchor="start">unsupported workflows.</text>
+</g>
+<line x1="92" y1="406" x2="974" y2="406" stroke="#0891b2" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/>
+<circle class="dot" cx="92" cy="406" r="7" fill="#0891b2"><animate attributeName="cx" values="92;386;680;974" dur="8s" repeatCount="indefinite"/></circle>
+<g class="a" style="animation-delay:2.9s"><text x="64" y="446" font-size="40" font-weight="800" fill="#0891b2" text-anchor="start">1</text>
+<text x="112" y="446" font-size="18" font-weight="500" fill="#cbd5e1" text-anchor="start">standard-library script</text>
+</g>
+<g class="a" style="animation-delay:3.2s"><text x="444" y="446" font-size="40" font-weight="800" fill="#0891b2" text-anchor="start">0</text>
+<text x="492" y="446" font-size="18" font-weight="500" fill="#cbd5e1" text-anchor="start">runtime dependencies</text>
+</g>
+</svg>

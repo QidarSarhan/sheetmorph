@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">SheetMorph: from problem to value</title>
+<desc id="d">Workbook structure and accounting assumptions need explicit review before migration. The supplied study identifies unresolved extraction and migration risks; this draft addresses inventory and explicit arithmetic only. SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="60" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start">SheetMorph</text>
+<text x="60" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start">Offline workbook inventory and explicit balance checks</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="82" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start">1. The problem</text>
+<text x="82" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">Workbook structure and</text>
+<text x="82" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">accounting assumptions</text>
+<text x="82" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">need explicit review</text>
+<text x="82" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">before migration.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. The gap</text>
+<text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">The supplied study</text>
+<text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">identifies unresolved</text>
+<text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">extraction and migration</text>
+<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">risks; this draft</text>
+<text x="377" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">addresses inventory and</text>
+<text x="377" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">explicit arithmetic</text>
+<text x="377" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">only.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. The solution</text>
+<text x="672" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">SheetMorph provides a</text>
+<text x="672" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">local standard-library</text>
+<text x="672" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">script for bounded</text>
+<text x="672" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">inventory and explicitly</text>
+<text x="672" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">mapped balance checks.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. The value</text>
+<text x="967" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Trace the input</text>
+<text x="967" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Reports include before and</text>
+<text x="967" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">after hashes and source row</text>
+<text x="967" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">references for balance</text>
+<text x="967" y="330" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">entries.</text>
+<text x="967" y="364" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Expose uncertainty</text>
+<text x="967" y="389" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">XLSX formulas remain</text>
+<text x="967" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">unresolved and make</text>
+<text x="967" y="430" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">inventory incomplete.</text>
+<text x="967" y="464" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Keep decisions explicit</text>
+<text x="967" y="489" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">No source correction,</text>
+<text x="967" y="509" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">inferred accounting</text>
+<text x="967" y="530" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">semantics or production</text>
+<text x="967" y="550" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">migration.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Review the evidence before relying on the result.</text>
+</svg>

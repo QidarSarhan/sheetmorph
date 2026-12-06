@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">SheetMorph: من المشكلة إلى القيمة</title>
+<desc id="d">قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح. تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه المسودة على الجرد والحساب وفق معادلات محددة صراحةً. يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="1220" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start" direction="rtl">SheetMorph</text>
+<text x="1220" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Offline workbook inventory and explicit balance checks</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="313" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start" direction="rtl">القيمة .4</text>
+<text x="313" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">تتبّع المدخلات</text>
+<text x="313" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تورد التقارير بصمة المدخل قبل</text>
+<text x="313" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">التحليل وبعده، وتشير إلى</text>
+<text x="313" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الصفوف المعنية بفحص التوازن.</text>
+<text x="313" y="344" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">إظهار عدم اليقين</text>
+<text x="313" y="369" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تظل صيغ المصنف دون حل، ويظل</text>
+<text x="313" y="389" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الجرد ناقصًا إذا اشتمل المصنف</text>
+<text x="313" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">عليها.</text>
+<text x="313" y="444" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">قرارات صريحة</text>
+<text x="313" y="469" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">لا تصحح الأداة المصنف الأصلي،</text>
+<text x="313" y="489" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">ولا تستنتج دلالات محاسبية، ولا</text>
+<text x="313" y="509" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تُجري ترحيلًا في بيئة الإنتاج.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="608" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start" direction="rtl">الحل .3</text>
+<text x="608" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يوفر SheetMorph سكربتًا</text>
+<text x="608" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">محليًا يعتمد على المكتبة</text>
+<text x="608" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">القياسية لإجراء جرد محدود</text>
+<text x="608" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">وفحص معادلات محددة صراحةً.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">الفجوة .2</text>
+<text x="903" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تشير الدراسة إلى مخاطر في</text>
+<text x="903" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">الاستخراج والترحيل ما زالت</text>
+<text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قائمة. وتقتصر هذه المسودة</text>
+<text x="903" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">على الجرد والحساب وفق</text>
+<text x="903" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">معادلات محددة صراحةً.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="1198" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start" direction="rtl">المشكلة .1</text>
+<text x="1198" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قبل الترحيل، يلزم فحص بنية</text>
+<text x="1198" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">المصنف ومراجعة الافتراضات</text>
+<text x="1198" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">المحاسبية بوضوح.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="1190" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start" direction="rtl">راجع الدليل قبل الاعتماد على النتيجة.</text>
+</svg>

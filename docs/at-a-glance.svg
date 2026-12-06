@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 956" width="1280" height="956" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">SheetMorph at a glance</title>
+<desc id="d">Offline workbook inventory and explicit balance checks. Numbers: 1 standard-library script; 0 runtime dependencies.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="956" fill="#292526"/>
+<text x="60" y="84" font-size="52" font-weight="800" fill="#fbf7f2" text-anchor="start">SheetMorph</text>
+<text x="60" y="126" font-size="24" font-weight="400" fill="#d9c9bf" text-anchor="start">Offline workbook inventory and explicit balance checks</text>
+<rect x="60" y="160" width="570" height="136" rx="12" fill="#272222" stroke="#272222" stroke-width="1.5"/>
+<text x="84" y="232" font-size="60" font-weight="800" fill="#ff6b57" text-anchor="start">1</text>
+<text x="84" y="262" font-size="16.5" font-weight="500" fill="#d9c9bf" text-anchor="start">standard-library script</text>
+<rect x="650" y="160" width="570" height="136" rx="12" fill="#272222" stroke="#272222" stroke-width="1.5"/>
+<text x="674" y="232" font-size="60" font-weight="800" fill="#ff6b57" text-anchor="start">0</text>
+<text x="674" y="262" font-size="16.5" font-weight="500" fill="#d9c9bf" text-anchor="start">runtime dependencies</text>
+<text x="60" y="348" font-size="24" font-weight="700" fill="#fbf7f2" text-anchor="start">How it works</text>
+<rect x="60" y="370" width="276" height="189" rx="12" fill="#272222" stroke="#272222" stroke-width="1.5"/>
+<circle cx="88" cy="402" r="15" fill="#ff6b57"/>
+<text x="88" y="408" font-size="16" font-weight="700" fill="#292526" text-anchor="middle">1</text>
+<text x="112" y="408" font-size="18.5" font-weight="700" fill="#fbf7f2" text-anchor="start">Confirm authority</text>
+<text x="80" y="454" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">Require ownership and</text>
+<text x="80" y="474" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">separate sensitive-data</text>
+<text x="80" y="494" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">confirmations before</text>
+<text x="80" y="515" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">reading.</text>
+<rect x="354" y="370" width="276" height="189" rx="12" fill="#272222" stroke="#272222" stroke-width="1.5"/>
+<circle cx="382" cy="402" r="15" fill="#ff6b57"/>
+<text x="382" y="408" font-size="16" font-weight="700" fill="#292526" text-anchor="middle">2</text>
+<text x="406" y="408" font-size="18.5" font-weight="700" fill="#fbf7f2" text-anchor="start">Inventory locally</text>
+<text x="374" y="454" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">Read bounded CSV or XLSX;</text>
+<text x="374" y="474" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">retain hashes and mark every</text>
+<text x="374" y="494" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">XLSX formula unresolved.</text>
+<rect x="649" y="370" width="276" height="189" rx="12" fill="#272222" stroke="#272222" stroke-width="1.5"/>
+<circle cx="677" cy="402" r="15" fill="#ff6b57"/>
+<text x="677" y="408" font-size="16" font-weight="700" fill="#292526" text-anchor="middle">3</text>
+<text x="701" y="408" font-size="18.5" font-weight="700" fill="#fbf7f2" text-anchor="start">Check explicit</text>
+<text x="701" y="433" font-size="18.5" font-weight="700" fill="#fbf7f2" text-anchor="start">equations</text>
+<text x="669" y="466" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">Use explicitly mapped CSV</text>
+<text x="669" y="486" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">amounts; report each</text>
+<text x="669" y="506" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">difference without</text>
+<text x="669" y="527" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">correction.</text>
+<rect x="944" y="370" width="276" height="189" rx="12" fill="#272222" stroke="#272222" stroke-width="1.5"/>
+<circle cx="972" cy="402" r="15" fill="#ff6b57"/>
+<text x="972" y="408" font-size="16" font-weight="700" fill="#292526" text-anchor="middle">4</text>
+<text x="996" y="408" font-size="18.5" font-weight="700" fill="#fbf7f2" text-anchor="start">Report limits</text>
+<text x="964" y="454" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">Write local reports and</text>
+<text x="964" y="474" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">reject unsupported</text>
+<text x="964" y="494" font-size="15" font-weight="400" fill="#d9c9bf" text-anchor="start">workflows.</text>
+<text x="60" y="609" font-size="22" font-weight="700" fill="#fbf7f2" text-anchor="start">What it does not do</text>
+<text x="84" y="641" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No formula interpretation, business-rule YAML, circular-reference detection, human rule review or decision</text>
+<text x="84" y="663" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">ledger. CSV fields are literal text.</text>
+<circle cx="68" cy="636" r="4" fill="#ff6b57"/>
+<text x="84" y="690" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No schema inference, transliteration, Laravel/Odoo code or framework tests, migration, database writes,</text>
+<text x="84" y="712" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">credentials, Google API, invoices, signatures, QR or ETA compliance.</text>
+<circle cx="68" cy="685" r="4" fill="#ff6b57"/>
+<text x="84" y="739" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No XLS, protected/encrypted, macro/active-content or externally linked workbooks. All inputs require sensitive-</text>
+<text x="84" y="761" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">data confirmation; no PII detection or anonymization. File checks do not prove safety.</text>
+<circle cx="68" cy="734" r="4" fill="#ff6b57"/>
+<text x="84" y="789" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No runtime, compatibility, accuracy, performance or usability measurement in this sandbox. Arithmetic balance</text>
+<text x="84" y="810" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">does not prove correctness. Temporary name has a documented collision; no publication before review and naming</text>
+<text x="84" y="832" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">decisions.</text>
+<circle cx="68" cy="784" r="4" fill="#ff6b57"/>
+<text x="60" y="891" font-size="13" font-weight="400" fill="#d9c9bf" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
+<text x="60" y="909" font-size="13" font-weight="400" fill="#d9c9bf" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="932" font-size="13" font-weight="600" fill="#fbf7f2" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
+</svg>
