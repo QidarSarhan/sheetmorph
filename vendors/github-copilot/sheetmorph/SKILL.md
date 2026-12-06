@@ -4,7 +4,7 @@ description: Inventory local CSV and XLSX workbooks and check explicitly mapped 
 license: Apache-2.0
 compatibility: Python standard library only. Minimum Python version, runtime execution and platform compatibility have not been verified in this sandbox.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: SheetMorph contributors
 ---
 

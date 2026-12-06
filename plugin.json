@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sheetmorph",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Inventory local CSV and XLSX workbooks and check explicitly mapped accounting equations offline. Use for workbook discovery and arithmetic review. Formula interpretation, schema inference, review workflows and application generation are not implemented. افحص لي ملف Excel محلي بصيغة XLSX أو CSV، واعرض الأوراق والأعمدة وراجع توازن المبالغ حسب المعادلات التي أحددها بدون إنترنت. Not for migration lock review, architecture specs, sensitive-value masking, MENA payment flows or schema comparison proofs.",
   "license": "Apache-2.0",
   "keywords": [
