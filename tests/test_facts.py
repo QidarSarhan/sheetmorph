@@ -51,7 +51,10 @@ class Facts(unittest.TestCase):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 names = [a.name for a in node.names] if isinstance(node, ast.Import) else ([node.module] if isinstance(node, ast.ImportFrom) else [])
                 for name in names:
-                    self.assertIn(name.split(".")[0], sys.stdlib_module_names)
+                    stdlib = getattr(sys, "stdlib_module_names", None)  # Python 3.10+
+                    if stdlib is None:
+                        self.skipTest("sys.stdlib_module_names needs Python 3.10+")
+                    self.assertIn(name.split(".")[0], stdlib)
 
     def test_fictional_demo_values_match_readme_expectations(self):
         import tempfile
