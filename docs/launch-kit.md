@@ -18,7 +18,7 @@ SheetMorph: Offline workbook inventory and explicit balance checks Open source, 
 
 Workbook structure and accounting assumptions need explicit review before migration.
 
-The supplied study identifies unresolved extraction and migration risks; this draft addresses inventory and explicit arithmetic only.
+The supplied study identifies unresolved extraction and migration risks; this release addresses inventory and explicit arithmetic only.
 
 SheetMorph: SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.
 
@@ -30,7 +30,7 @@ github.com/QidarSarhan/sheetmorph
 
 قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح.
 
-تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه المسودة على الجرد والحساب وفق معادلات محددة صراحةً.
+تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه السلسلة من الإصدارات على الجرد والحساب وفق معادلات محددة صراحةً.
 
 يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.
 

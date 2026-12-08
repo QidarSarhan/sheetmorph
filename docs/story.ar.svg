@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">SheetMorph: من المشكلة إلى القيمة</title>
-<desc id="d">قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح. تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه المسودة على الجرد والحساب وفق معادلات محددة صراحةً. يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.</desc>
+<desc id="d">قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح. تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه السلسلة من الإصدارات على الجرد والحساب وفق معادلات محددة صراحةً. يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <rect width="1280" height="670" fill="#ffffff"/>
 <text x="1220" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start" direction="rtl">SheetMorph</text>
@@ -32,9 +32,10 @@
 <text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">الفجوة .2</text>
 <text x="903" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تشير الدراسة إلى مخاطر في</text>
 <text x="903" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">الاستخراج والترحيل ما زالت</text>
-<text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قائمة. وتقتصر هذه المسودة</text>
-<text x="903" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">على الجرد والحساب وفق</text>
-<text x="903" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">معادلات محددة صراحةً.</text>
+<text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قائمة. وتقتصر هذه السلسلة</text>
+<text x="903" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">من الإصدارات على الجرد</text>
+<text x="903" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">والحساب وفق معادلات محددة</text>
+<text x="903" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">صراحةً.</text>
 <rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="945" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
 <text x="1198" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start" direction="rtl">المشكلة .1</text>

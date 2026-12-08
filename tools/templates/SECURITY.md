@@ -8,4 +8,4 @@ Both ownership authorization and a separate sensitive-data confirmation are requ
 
 Use an isolated environment for untrusted files. Bounded ZIP/XML checks reject recognized macro/active content, external relationships, protection, encryption, malformed XML, dangerous paths and declared resource excesses. These checks do not prove file safety. Only new output directories are accepted. Filesystem races and hostile concurrent modifications require isolation.
 
-No formula interpretation, schema inference, rule review, framework generation, production migration or tax compliance is implemented. No release artifacts exist. Independent security/evidence review, licensing review and a naming decision remain publication gates.
+No formula interpretation, schema inference, rule review, framework generation, production migration or tax compliance is implemented. The first public release series is v0.1.x. Independent security review has not been done.

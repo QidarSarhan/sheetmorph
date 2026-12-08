@@ -4,13 +4,13 @@ description: Inventory local CSV and XLSX workbooks and check explicitly mapped 
 license: Apache-2.0
 compatibility: Python standard library only. Minimum Python version, runtime execution and platform compatibility have not been verified in this sandbox.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   author: SheetMorph contributors
 ---
 
 # SheetMorph
 
-Use the local script for inventory or explicit accounting-equation checks. SheetMorph is a temporary working name with a documented naming collision; do not publish under it before a naming decision and independent review.
+Use the local script for inventory or explicit accounting-equation checks. SheetMorph’s first public release series is v0.1.x. The project name has not been through an official trademark search, and no trademark clearance is claimed. Independent security review has not been done.
 
 Run commands from the skill directory (the folder containing this SKILL.md).
 

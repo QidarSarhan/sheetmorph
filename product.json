@@ -20,7 +20,7 @@
     "No formula interpretation, business-rule YAML, circular-reference detection, human rule review or decision ledger. CSV fields are literal text.",
     "No schema inference, transliteration, Laravel/Odoo code or framework tests, migration, database writes, credentials, Google API, invoices, signatures, QR or ETA compliance.",
     "No XLS, protected/encrypted, macro/active-content or externally linked workbooks. All inputs require sensitive-data confirmation; no PII detection or anonymization. File checks do not prove safety.",
-    "No runtime, compatibility, accuracy, performance or usability measurement in this sandbox. Arithmetic balance does not prove correctness. Temporary name has a documented collision; no publication before review and naming decisions."
+    "No runtime, compatibility, accuracy, performance or usability measurement in this sandbox. Arithmetic balance does not prove correctness. The project name has not been through an official trademark search, and no trademark clearance is claimed. Independent security review has not been done."
   ],
   "evidence": {
     "formula_inventory": {
@@ -43,11 +43,11 @@
     "لا تفسير للصيغ ولا قواعد عمل بصيغة YAML ولا كشف المراجع الدائرية ولا مراجعة بشرية للقواعد ولا سجل قرارات. تُعامل حقول CSV على أنها نصوص حرفية.",
     "لا استنتاج للمخطط (schema inference) ولا transliteration (نقل الأسماء من نظام كتابة إلى آخر) ولا توليد شيفرة Laravel/Odoo أو اختبارات للأطر، ولا يشمل النطاق الترحيل أو الكتابة في قواعد البيانات أو استخدام بيانات الاعتماد أو Google API أو الفواتير أو التوقيعات أو QR أو الامتثال لمصلحة الضرائب المصرية (ETA).",
     "لا دعم لمصنفات XLS أو المصنفات المحمية أو المشفرة أو المحتوية على ماكرو أو محتوى نشط أو روابط خارجية. يلزم تأكيد البيانات الحساسة في جميع المدخلات. لا تكشف الأداة عن البيانات الشخصية (PII) ولا تُخفي هويتها. ولا تكفي فحوص الملفات لإثبات أمانها.",
-    "لا قياس للتشغيل أو التوافق أو الدقة أو الأداء أو سهولة الاستخدام في هذه البيئة. لا يثبت الاتزان الحسابي صحة النتائج. وهناك تصادم موثق للاسم المؤقت، لذا يتوقف النشر على المراجعة وحسم التسمية."
+    "لا قياس للتشغيل أو التوافق أو الدقة أو الأداء أو سهولة الاستخدام في هذه البيئة. لا يثبت الاتزان الحسابي صحة النتائج. لم يُجرَ بحث رسمي عن العلامات التجارية للاسم، ولا يدّعي المشروع الحصول على أي إقرار بخلو الاسم من التعارض. لم تُجرَ مراجعة أمنية مستقلة."
   ],
   "story": {
     "problem": "Workbook structure and accounting assumptions need explicit review before migration.",
-    "gap": "The supplied study identifies unresolved extraction and migration risks; this draft addresses inventory and explicit arithmetic only.",
+    "gap": "The supplied study identifies unresolved extraction and migration risks; this release addresses inventory and explicit arithmetic only.",
     "solution": "SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.",
     "value": [
       {"title": "Trace the input", "detail": "Reports include before and after hashes and source row references for balance entries."},
@@ -58,7 +58,7 @@
   },
   "story_ar": {
     "problem": "قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح.",
-    "gap": "تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه المسودة على الجرد والحساب وفق معادلات محددة صراحةً.",
+    "gap": "تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه السلسلة من الإصدارات على الجرد والحساب وفق معادلات محددة صراحةً.",
     "solution": "يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.",
     "value": [
       {"title": "تتبّع المدخلات", "detail": "تورد التقارير بصمة المدخل قبل التحليل وبعده، وتشير إلى الصفوف المعنية بفحص التوازن."},

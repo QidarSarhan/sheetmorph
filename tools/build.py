@@ -923,33 +923,33 @@ def gen_install_block(src):
     lines = [INSTALL_START, "", "Every tool has its own ready-to-copy folder with step-by-step instructions in [`vendors/`](vendors/README.md).", "",
              "| Tool | Install |", "|---|---|"]
     lines += ["| %s | %s |" % r for r in rows]
-    lines += ["", "Bundles (`%s-skill.zip`, `%s-claude-plugin.zip`, `%s-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet." % (n, n, n)]
+    lines += ["", "Bundles (`%s-skill.zip`, `%s-claude-plugin.zip`, `%s-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. The first public release series is v0.1.x." % (n, n, n)]
     if not repo_is_real(src):
-        lines += ["", "> Replace `%s` with the published repository once it exists." % repo]
+        lines += ["", "> The `%s` placeholder refers to the public repository at `github.com/QidarSarhan/sheetmorph`." % repo]
     lines += ["", INSTALL_END]
     return "\n".join(lines)
 
 
-# Local draft: sibling tool-verification evidence does not apply to SheetMorph.
+# Sibling tool-verification evidence does not apply to SheetMorph.
 for _vendor in VENDORS:
     _vendor["status"] = "docs"
     _vendor["steps"] = ["Review the local `{name}` source and its limits; no installation has been verified.",
                         "Run the local Python checks before any manual adapter experiment."]
-    _vendor["note"] = "No release exists. Repository is a placeholder. This adapter was not run."
+    _vendor["note"] = "The first public release series is v0.1.x. Live client installation is unverified. This adapter was not run."
     if _vendor["dir"] == "antigravity":
         _vendor["note"] += " Candidate paths: .agents/skills/sheetmorph and ~/.gemini/config/skills; not verified here."
 
 
 def gen_install_block(src):
-    lines = [INSTALL_START, "", "Local draft adapter layouts only; no release, published repository or verified installation exists.",
-             "", "| Tool | Local draft |", "|---|---|"]
+    lines = [INSTALL_START, "", "Adapter layouts for the first public release series, v0.1.x. Live client installation is unverified.",
+             "", "| Tool | Adapter layout |", "|---|---|"]
     for vendor in VENDORS:
         lines.append("| %s | `vendors/%s/` (not run) |" % (vendor["title"], vendor["dir"]))
     lines.extend(["| Tools reading AGENTS.md | `adapters/AGENTS.snippet.md` (not run) |", "",
                   "## Agent Plugins 1.0 layout", "",
                   "This package follows the Agent Plugins 1.0.0 layout: generated root `plugin.json` "
                   "and auto-discovered `skills/%s/SKILL.md`. No MCP servers are shipped, so there is no `mcp.json`. "
-                  "Live client installation is unverified; no release is claimed." % src["name"], "", INSTALL_END])
+                  "Live client installation is unverified." % src["name"], "", INSTALL_END])
     return "\n".join(lines)
 
 
@@ -958,7 +958,7 @@ _original_gen_docs = gen_docs
 
 def gen_docs(src):
     files = _original_gen_docs(src)
-    # A neutral, deterministic local draft preview; no inherited sibling branding.
+    # A neutral, deterministic social preview; no inherited sibling branding.
     def chunk(kind, payload):
         return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload) & 0xffffffff)
     pixels = (b"\x00" + bytes.fromhex(brand_accent(src).lstrip("#")) * 1280) * 640
@@ -985,19 +985,19 @@ def render_readme(src, current, lang="en"):
     block = gen_install_block(src)
     if lang == "ar":
         block = block.replace(
-            "Local draft adapter layouts only; no release, published repository or verified installation exists.",
-            "هذه محولات مسودة محلية فقط؛ لا إصدار منشور ولا مستودع منشور ولا تثبيت جرى التحقق منه. الجدول التالي مرجع تقني باللغة الإنجليزية.")
+            "Adapter layouts for the first public release series, v0.1.x. Live client installation is unverified.",
+            "هذه محولات لسلسلة الإصدارات العامة الأولى v0.1.x. لا تثبيت جرى التحقق منه في تطبيقات العملاء. الجدول التالي مرجع تقني باللغة الإنجليزية.")
         block = block.replace(
             "## Agent Plugins 1.0 layout",
             "</div>\n\n## بنية Agent Plugins 1.0")
         block = block.replace(
             "This package follows the Agent Plugins 1.0.0 layout: generated root `plugin.json` "
             "and auto-discovered `skills/%s/SKILL.md`. No MCP servers are shipped, so there is no `mcp.json`. "
-            "Live client installation is unverified; no release is claimed." % src["name"],
+            "Live client installation is unverified." % src["name"],
             "تتبع هذه الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` مولَّد في المجلد الجذر، "
             "وملف `skills/%s/SKILL.md` يُكتشف تلقائيًا. لا تتضمن الحزمة خوادم MCP، لذا لا يوجد ملف `mcp.json`. "
-            "لم يُتحقق من التثبيت الفعلي في تطبيق العميل؛ ولا تدّعي الحزمة وجود إصدار منشور." % src["name"])
-        block = block.replace("| Tool | Local draft |", '<div dir="ltr">\n\n| Tool | Local draft |')
+            "لم يُتحقق من التثبيت الفعلي في تطبيق العميل. كانت العبارة السابقة «لا تدّعي الحزمة وجود إصدار منشور» تصف حال المشروع قبل نشر سلسلة v0.1.x." % src["name"])
+        block = block.replace("| Tool | Adapter layout |", '<div dir="ltr">\n\n| Tool | Adapter layout |')
     current = _swap(current, INSTALL_START, INSTALL_END, block, "install")
     return _swap(current, STORY_START, STORY_END, gen_story_block(src, lang), "story")
 

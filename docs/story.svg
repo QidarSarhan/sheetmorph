@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">SheetMorph: from problem to value</title>
-<desc id="d">Workbook structure and accounting assumptions need explicit review before migration. The supplied study identifies unresolved extraction and migration risks; this draft addresses inventory and explicit arithmetic only. SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.</desc>
+<desc id="d">Workbook structure and accounting assumptions need explicit review before migration. The supplied study identifies unresolved extraction and migration risks; this release addresses inventory and explicit arithmetic only. SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <rect width="1280" height="670" fill="#ffffff"/>
 <text x="60" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start">SheetMorph</text>
@@ -18,7 +18,7 @@
 <text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">The supplied study</text>
 <text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">identifies unresolved</text>
 <text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">extraction and migration</text>
-<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">risks; this draft</text>
+<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">risks; this release</text>
 <text x="377" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">addresses inventory and</text>
 <text x="377" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">explicit arithmetic</text>
 <text x="377" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">only.</text>

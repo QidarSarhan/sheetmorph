@@ -54,8 +54,8 @@
 <text x="84" y="761" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">data confirmation; no PII detection or anonymization. File checks do not prove safety.</text>
 <circle cx="68" cy="734" r="4" fill="#ff6b57"/>
 <text x="84" y="789" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No runtime, compatibility, accuracy, performance or usability measurement in this sandbox. Arithmetic balance</text>
-<text x="84" y="810" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">does not prove correctness. Temporary name has a documented collision; no publication before review and naming</text>
-<text x="84" y="832" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">decisions.</text>
+<text x="84" y="810" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">does not prove correctness. The project name has not been through an official trademark search, and no trademark</text>
+<text x="84" y="832" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">clearance is claimed. Independent security review has not been done.</text>
 <circle cx="68" cy="784" r="4" fill="#ff6b57"/>
 <text x="60" y="891" font-size="13" font-weight="400" fill="#d9c9bf" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
 <text x="60" y="909" font-size="13" font-weight="400" fill="#d9c9bf" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>

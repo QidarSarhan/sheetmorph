@@ -219,7 +219,7 @@ def write_report(folder, name, report, code):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Offline inventory and explicit balance checks. No release exists.")
+    parser = argparse.ArgumentParser(description="Offline inventory and explicit balance checks.")
     parser.add_argument("command")
     parser.add_argument("input", nargs="?")
     parser.add_argument("--input", dest="input_option")

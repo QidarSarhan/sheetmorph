@@ -6,6 +6,6 @@ Status: Taken from the vendor's documentation; not run in this repository's chec
 1. Review the local `sheetmorph` source and its limits; no installation has been verified.
 2. Run the local Python checks before any manual adapter experiment.
 
-Note: No release exists. Repository is a placeholder. This adapter was not run. Candidate paths: .agents/skills/sheetmorph and ~/.gemini/config/skills; not verified here.
+Note: The first public release series is v0.1.x. Live client installation is unverified. This adapter was not run. Candidate paths: .agents/skills/sheetmorph and ~/.gemini/config/skills; not verified here.
 
 Scripts target Python 3.10+; runtime compatibility is unverified. Use Python 3.10+ (standard library only). Windows: `py -3 -I`; macOS/Linux: `python3 -I`.
