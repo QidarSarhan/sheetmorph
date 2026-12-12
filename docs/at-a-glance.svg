@@ -53,9 +53,9 @@
 <text x="84" y="739" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No XLS, protected/encrypted, macro/active-content or externally linked workbooks. All inputs require sensitive-</text>
 <text x="84" y="761" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">data confirmation; no PII detection or anonymization. File checks do not prove safety.</text>
 <circle cx="68" cy="734" r="4" fill="#ff6b57"/>
-<text x="84" y="789" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">No runtime, compatibility, accuracy, performance or usability measurement in this sandbox. Arithmetic balance</text>
-<text x="84" y="810" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">does not prove correctness. The project name has not been through an official trademark search, and no trademark</text>
-<text x="84" y="832" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">clearance is claimed. Independent security review has not been done.</text>
+<text x="84" y="789" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">The tests define synthetic workbook and arithmetic cases. Run the README example on your interpreter. Arithmetic</text>
+<text x="84" y="810" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">balance cannot establish source-data correctness. The repository records no formal trademark clearance or</text>
+<text x="84" y="832" font-size="16" font-weight="400" fill="#d9c9bf" text-anchor="start">independent security review.</text>
 <circle cx="68" cy="784" r="4" fill="#ff6b57"/>
 <text x="60" y="891" font-size="13" font-weight="400" fill="#d9c9bf" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
 <text x="60" y="909" font-size="13" font-weight="400" fill="#d9c9bf" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>

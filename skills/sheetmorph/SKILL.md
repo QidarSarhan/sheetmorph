@@ -2,7 +2,7 @@
 name: sheetmorph
 description: Inventory local CSV and XLSX workbooks and check explicitly mapped accounting equations offline. Use for workbook discovery and arithmetic review. Formula interpretation, schema inference, review workflows and application generation are not implemented. افحص لي ملف Excel محلي بصيغة XLSX أو CSV، واعرض الأوراق والأعمدة وراجع توازن المبالغ حسب المعادلات التي أحددها بدون إنترنت. Not for migration lock review, architecture specs, sensitive-value masking, MENA payment flows or schema comparison proofs.
 license: Apache-2.0
-compatibility: Python standard library only. Minimum Python version, runtime execution and platform compatibility have not been verified in this sandbox.
+compatibility: Uses only the Python standard library. CI runs unit tests on Python 3.8, 3.10, 3.11 and 3.13. Run the fictional example on your interpreter.
 metadata:
   version: "0.1.2"
   author: SheetMorph contributors
@@ -10,7 +10,7 @@ metadata:
 
 # SheetMorph
 
-Use the local script for inventory or explicit accounting-equation checks. SheetMorph’s first public release series is v0.1.x. The project name has not been through an official trademark search, and no trademark clearance is claimed. Independent security review has not been done.
+Use the local script for inventory or explicit accounting-equation checks. SheetMorph’s first public release series is v0.1.x. The repository records no formal trademark clearance or independent security review.
 
 Run commands from the skill directory (the folder containing this SKILL.md).
 

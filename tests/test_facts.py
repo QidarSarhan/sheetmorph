@@ -3,6 +3,7 @@ import ast
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
@@ -17,8 +18,17 @@ class Facts(unittest.TestCase):
     def test_minimum_python_version_is_not_claimed(self):
         skill = (ROOT / "skills/sheetmorph/SKILL.md").read_text(encoding="utf-8")
         compatibility = next(line for line in skill.splitlines() if line.startswith("compatibility:"))
-        self.assertNotRegex(compatibility, r"Python\s+\d")
-        self.assertIn("Minimum Python version, runtime execution and platform compatibility have not been verified", compatibility)
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        matrix = re.search(r'^        python: (\["\d+\.\d+"(?:, "\d+\.\d+")*\])$', workflow, re.MULTILINE)
+        self.assertIsNotNone(matrix, "Missing inline Python test matrix in ci.yml")
+        versions = json.loads(matrix.group(1))
+        listed_versions = ", ".join(versions[:-1]) + " and " + versions[-1]
+        self.assertRegex(
+            compatibility,
+            r"^compatibility: Uses only the Python standard library\. "
+            r"CI runs unit tests on Python " + re.escape(listed_versions)
+            + r"\. Run the fictional example on your interpreter\.$",
+        )
 
     def test_output_claims_have_local_evidence_and_guard_tests(self):
         product = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))

@@ -12,7 +12,7 @@ Rules for chat mode:
 
 # SheetMorph
 
-Use the local script for inventory or explicit accounting-equation checks. SheetMorph’s first public release series is v0.1.x. The project name has not been through an official trademark search, and no trademark clearance is claimed. Independent security review has not been done.
+Use the local script for inventory or explicit accounting-equation checks. SheetMorph’s first public release series is v0.1.x. The repository records no formal trademark clearance or independent security review.
 
 Run commands from the skill directory (the folder containing this SKILL.md).
 

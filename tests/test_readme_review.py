@@ -39,14 +39,14 @@ class ReadmeReviewTests(unittest.TestCase):
         for token in ('Agent Plugins 1.0.0', 'plugin.json', 'mcp.json',
                       'skills/sheetmorph/SKILL.md'):
             self.assertIn(token, install)
-        self.assertIn('لم يُتحقق من التثبيت الفعلي', install)
-        self.assertIn('لا تدّعي الحزمة وجود إصدار منشور', install)
+        self.assertIn('للتحقق من اكتشاف المهارة', install)
+        self.assertIn('https://github.com/QidarSarhan/sheetmorph/releases', install)
 
     def test_development_commands_and_notes_match(self):
         command_blocks = lambda text: re.findall(r'```console\n(.*?)```', text, re.S)
         self.assertEqual(command_blocks(self.en), command_blocks(self.ar))
         for text in (self.en, self.ar):
-            self.assertEqual(text.count('\npy -3 -I tools/build.py\n'), 1)
+            self.assertEqual(text.count('\npython -I tools/build.py\n'), 1)
             self.assertNotIn('BUILD-REPORT.md', text)
         self.assertNotIn('إخفاقات سطر الأوامر', self.ar)
         self.assertNotIn('رموز 0', self.ar)
@@ -57,18 +57,20 @@ class ReadmeReviewTests(unittest.TestCase):
             self.assertIn('examples/demo_noor.csv)', text)
             self.assertIn('references/contracts.md)', text)
             self.assertIn('250.0000', text)
-        self.assertIn('version compatibility is unverified', self.en)
-        self.assertIn('لم يُتحقق من توافق الإصدارات', self.ar)
+        self.assertNotIn('Python 3.10 or newer', self.en)
+        self.assertNotIn('Python 3.10 أو أحدث', self.ar)
+        self.assertIn('Python versions listed for the unit tests above', self.en)
+        self.assertIn('إصدارات Python المذكورة في صف الاختبارات أعلاه', self.ar)
         self.assertIn('references are in English', self.en)
         self.assertIn('باللغة الإنجليزية', self.ar)
         self.assertIn('documented name collision', self.en)
         self.assertIn('تصادم موثق', self.ar)
 
     def test_install_localization_retains_paths_and_status(self):
-        self.assertIn('لا تثبيت جرى التحقق منه', self.ar)
+        self.assertIn('للتحقق من اكتشاف المهارة', self.ar)
         self.assertIn('<div dir="ltr">', self.ar)
         for vendor in build.VENDORS:
-            path = '`vendors/%s/` (not run)' % vendor['dir']
+            path = 'vendors/%s/INSTALL.md' % vendor['dir']
             self.assertIn(path, self.en)
             self.assertIn(path, self.ar)
         links = lambda text: set(re.findall(r'\]\(([^)]+)\)', text))

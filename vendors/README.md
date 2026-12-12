@@ -5,13 +5,13 @@ Open the folder for your tool and follow its `INSTALL.md`. Every folder is gener
 
 | Tool | Folder | Checked |
 |---|---|---|
-| Claude.ai (web, desktop, mobile) | `claude/` | vendor docs only |
-| Claude Code (CLI, desktop, IDE) | `claude-code/` | vendor docs only |
-| ChatGPT (web, desktop, mobile) | `chatgpt/` | vendor docs only |
-| OpenAI Codex (CLI, IDE extension, app) | `codex/` | vendor docs only |
-| Gemini (web and app, Gems) | `gemini/` | vendor docs only |
-| Gemini CLI | `gemini-cli/` | vendor docs only |
-| OpenCode | `opencode/` | vendor docs only |
-| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | vendor docs only |
-| skills CLI (skills.sh) | `skills-cli/` | vendor docs only |
-| Google Antigravity (IDE, app, CLI) | `antigravity/` | vendor docs only |
+| Claude.ai (web, desktop, mobile) | `claude/` | Client check in install guide |
+| Claude Code (CLI, desktop, IDE) | `claude-code/` | Build layout checked by tools/build.py --check |
+| ChatGPT (web, desktop, mobile) | `chatgpt/` | Client check in install guide |
+| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Build layout checked by tools/build.py --check |
+| Gemini (web and app, Gems) | `gemini/` | Client check in install guide |
+| Gemini CLI | `gemini-cli/` | Build layout checked by tools/build.py --check |
+| OpenCode | `opencode/` | Build layout checked by tools/build.py --check |
+| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Build layout checked by tools/build.py --check |
+| skills CLI (skills.sh) | `skills-cli/` | Build layout checked by tools/build.py --check |
+| Google Antigravity (IDE, app, CLI) | `antigravity/` | Client check in install guide |

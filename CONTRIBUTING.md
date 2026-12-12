@@ -8,7 +8,7 @@ Nobody is graded here. A typo fix, a clearer sentence, a new test case or a half
 
 ## Setup
 
-Python 3.10 or newer. Runtime compatibility is unverified in this draft. No packages to install.
+Python 3.10 or newer. Run the unit suite on your interpreter. No packages to install.
 
 ```bash
 python3 -I -W error -m unittest discover -s tests   # on Windows: py -3 -I -W error -m unittest discover -s tests
