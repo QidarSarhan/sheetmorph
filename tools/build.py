@@ -32,8 +32,11 @@ import hashlib
 import io
 import json
 import os
+from pathlib import Path
 import re
+import stat
 import sys
+import tempfile
 import textwrap
 import zipfile
 import struct
@@ -55,6 +58,57 @@ TOPIC_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,49}$")
 
 class BuildError(Exception):
     pass
+
+
+MAX_FILE_BYTES = 8 * 1024 * 1024
+
+
+def _check_path(path):
+    path = Path(path)
+    for part in (*reversed(path.parents), path):
+        try:
+            info = part.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_reparse_tag", 0):
+            if sys.platform == "darwin" and str(part) in ("/tmp", "/var", "/etc") and part.resolve() == Path("/private" + str(part)):
+                continue
+            raise BuildError("linked build path: %s" % part)
+
+
+def _read_bytes(path):
+    _check_path(path)
+    info = os.lstat(path)
+    if not stat.S_ISREG(info.st_mode):
+        raise BuildError("expected regular file: %s" % path)
+    with open(path, "rb") as fh:
+        data = fh.read(MAX_FILE_BYTES + 1)
+    if len(data) > MAX_FILE_BYTES:
+        raise BuildError("build file size limit exceeded: %s" % path)
+    after = os.lstat(path)
+    if (not os.path.samestat(info, after) or len(data) != info.st_size
+            or (info.st_size, info.st_mtime_ns) != (after.st_size, after.st_mtime_ns)):
+        raise BuildError("build input changed: %s" % path)
+    return data
+
+
+def _read_text(path):
+    return _read_bytes(path).decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def _atomic_write(path, content):
+    _check_path(path)
+    parent = os.path.dirname(path) or "."
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=parent)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(content)
+        os.chmod(tmp, stat.S_IMODE(os.stat(path).st_mode) if os.path.exists(path) else 0o644)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 # ---------------------------------------------------------------- sources
@@ -93,15 +147,15 @@ def parse_frontmatter(text):
 
 
 def load_sources(root=ROOT):
-    with open(os.path.join(root, "product.json"), encoding="utf-8") as fh:
-        product = json.load(fh)
+    product = json.loads(_read_text(os.path.join(root, "product.json")))
     name = product.get("name", "")
+    if not NAME_RE.fullmatch(name) or len(name) > 64:
+        raise BuildError("invalid product name")
     skill_dir = os.path.join(root, "skills", name)
     skill_md = os.path.join(skill_dir, "SKILL.md")
     if not os.path.isfile(skill_md):
         raise BuildError("missing %s" % os.path.relpath(skill_md, root))
-    with open(skill_md, encoding="utf-8") as fh:
-        fm, body = parse_frontmatter(fh.read())
+    fm, body = parse_frontmatter(_read_text(skill_md))
     meta = fm.get("metadata") or {}
     src = {
         "name": name,
@@ -360,8 +414,7 @@ def _skill_files(src):
     """[(path relative to the skill folder, bytes)] for every shipped skill file."""
     out = []
     for p in _walk(src["skill_dir"]):
-        with open(p, "rb") as fh:
-            out.append((os.path.relpath(p, src["skill_dir"]).replace(os.sep, "/"), fh.read()))
+        out.append((os.path.relpath(p, src["skill_dir"]).replace(os.sep, "/"), _read_bytes(p)))
     return out
 
 
@@ -445,8 +498,7 @@ def gen_community(src):
         raise BuildError("community templates ship the Apache-2.0 LICENSE; SKILL.md license is %r" % src["license"])
     out = {}
     for dest, tmpl in COMMUNITY.items():
-        with open(os.path.join(TEMPLATE_DIR, tmpl), encoding="utf-8", newline="") as fh:
-            text = fh.read()
+        text = _read_bytes(os.path.join(TEMPLATE_DIR, tmpl)).decode("utf-8")
         text = (text.replace("@@NAME@@", src["name"]).replace("@@DISPLAY@@", src["product"]["display_name"])
                 .replace("@@REPO@@", src["product"]["repo"]))
         out[dest] = text.encode("utf-8")
@@ -799,7 +851,7 @@ def gen_launch_md(src):
     repo = p["repo"]
     return """# Launch kit (generated)
 
-Use after the repository is public. Replace `%(repo)s` with the real repository first. Every number below comes from `product.json`.
+Use the fictional demo to illustrate the checks in `%(repo)s`. The figures below come from `product.json`.
 
 ## One-line tagline
 
@@ -960,8 +1012,7 @@ def _swap(current, start, end, block, what):
 
 def render_readme(src, current, lang="en"):
     # Whole-page sources keep review fixes reproducible outside marker blocks too.
-    with open(os.path.join(ROOT, "docs", "README.%s.md.in" % lang), encoding="utf-8") as fh:
-        current = fh.read()
+    current = _read_text(os.path.join(ROOT, "docs", "README.%s.md.in" % lang))
     limits = src["product"]["limits_ar" if lang == "ar" else "limits"]
     current = current.replace("{{limits}}", "\n\n".join("- " + item for item in limits))
     block = gen_install_block(src, lang)
@@ -982,13 +1033,8 @@ def generated(src):
         "adapters/AGENTS.snippet.md": gen_agents_snippet(src),
         "adapters/chat-prompt.md": gen_chat_prompt(src),
     }
-    readme = os.path.join(ROOT, "README.md")
-    with open(readme, encoding="utf-8") as fh:
-        files["README.md"] = render_readme(src, fh.read())
-    ar = os.path.join(ROOT, "README.ar.md")
-    if os.path.isfile(ar):
-        with open(ar, encoding="utf-8") as fh:
-            files["README.ar.md"] = render_readme(src, fh.read(), "ar")
+    files["README.md"] = render_readme(src, "")
+    files["README.ar.md"] = render_readme(src, "", "ar")
     files = {k: v.encode("utf-8") for k, v in files.items()}
     files.update(gen_vendors(src))
     files.update(gen_community(src))
@@ -999,8 +1045,11 @@ def generated(src):
 # ---------------------------------------------------------------- bundles
 
 def _walk(base):
+    _check_path(base)
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for directory in dirnames:
+            _check_path(os.path.join(dirpath, directory))
         for f in sorted(filenames):
             if os.path.splitext(f)[1] in SKIP_EXT:
                 continue
@@ -1016,8 +1065,7 @@ def _zip(entries):
             info.compress_type = zipfile.ZIP_DEFLATED
             mode = 0o755 if arc.endswith(".py") and "/scripts/" in "/" + arc else 0o644
             info.external_attr = (0o100000 | mode) << 16
-            with open(path, "rb") as fh:
-                zf.writestr(info, fh.read())
+            zf.writestr(info, _read_bytes(path))
     return buf.getvalue()
 
 
@@ -1032,6 +1080,7 @@ def build_dist(src, out_dir):
     gemini = [("%s/%s" % (n, rel), os.path.join(ROOT, rel)) for rel in gemini_top]
     gemini += [("%s/skills/%s" % (n, arc), p) for arc, p in skill]
 
+    _check_path(out_dir)
     os.makedirs(out_dir, exist_ok=True)
     outputs = {
         "%s-skill.zip" % n: _zip(skill),
@@ -1039,32 +1088,33 @@ def build_dist(src, out_dir):
         "%s-gemini-extension.zip" % n: _zip(gemini),
     }
     for rel in ("adapters/chat-prompt.md", "adapters/AGENTS.snippet.md"):
-        with open(os.path.join(ROOT, rel), "rb") as fh:
-            outputs["%s-%s" % (n, os.path.basename(rel))] = fh.read()
+        outputs["%s-%s" % (n, os.path.basename(rel))] = _read_bytes(os.path.join(ROOT, rel))
     sums = []
     for fname in sorted(outputs):
-        with open(os.path.join(out_dir, fname), "wb") as fh:
-            fh.write(outputs[fname])
+        _atomic_write(os.path.join(out_dir, fname), outputs[fname])
         sums.append("%s  %s" % (hashlib.sha256(outputs[fname]).hexdigest(), fname))
-    with open(os.path.join(out_dir, "SHA256SUMS"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(sums) + "\n")
+    _atomic_write(os.path.join(out_dir, "SHA256SUMS"), ("\n".join(sums) + "\n").encode("utf-8"))
     return sorted(outputs)
 
 
 # ---------------------------------------------------------------- main
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except (BuildError, OSError) as exc:
+        print("build: ERROR %s" % exc, file=sys.stderr)
+        return 2
+
+
+def _main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail if generated files are stale")
     ap.add_argument("--dist", action="store_true", help="also build release bundles in dist/")
     ap.add_argument("--expect-tag", metavar="TAG", help="fail unless TAG equals v<version> from SKILL.md")
     args = ap.parse_args(argv)
-    try:
-        src = load_sources()
-        files = generated(src)
-    except BuildError as exc:
-        print("build: ERROR %s" % exc, file=sys.stderr)
-        return 2
+    src = load_sources()
+    files = generated(src)
     if args.expect_tag and args.expect_tag != "v" + src["version"]:
         print("build: ERROR tag %s does not match SKILL.md version v%s" % (args.expect_tag, src["version"]), file=sys.stderr)
         return 2
@@ -1072,15 +1122,13 @@ def main(argv=None):
     for rel, content in sorted(files.items()):
         path = os.path.join(ROOT, rel)
         current = None
+        _check_path(path)
         if os.path.isfile(path):
-            with open(path, "rb") as fh:
-                current = fh.read()
+            current = _read_bytes(path)
         if current != content:
             stale.append(rel)
             if not args.check:
-                os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
-                with open(path, "wb") as fh:
-                    fh.write(content)
+                _atomic_write(path, content)
     vroot = os.path.join(ROOT, "vendors")
     if os.path.isdir(vroot):
         for p in _walk(vroot):

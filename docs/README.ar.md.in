@@ -52,7 +52,9 @@ python -I skills/sheetmorph/scripts/sheetmorph.py inspect examples/demo_noor.csv
 python -I skills/sheetmorph/scripts/sheetmorph.py balance examples/demo_noor.csv --suspense 9999 --confirm-ownership --confirm-sensitive-data --out output-balance
 ```
 
-المتوقع وفق [العقود](skills/sheetmorph/references/contracts.md) و[ملف المثال الوهمي](examples/demo_noor.csv): الجرد يعيد 0 ويكتب inspect.json وinspect.md وrun.log. التوازن يعيد 4 ويعرض JE-07 بفرق 250.0000. يجب ألا تكون مجلدات الإخراج موجودة. تأكيد الملكية وتأكيد البيانات الحساسة إلزاميان لكل ملف؛ أخفِ الهوية أولًا. الإقرار لا يثبت الملكية قانونيا. قد تحتوي التقارير عناوين وصيغا حساسة؛ السجل يحتوي رمز الخروج فقط.
+المتوقع وفق [العقود](skills/sheetmorph/references/contracts.md) و[ملف المثال الوهمي](examples/demo_noor.csv): الجرد يعيد 0 ويكتب inspect.json وinspect.md وrun.log. التوازن يعيد 4 ويعرض JE-07 بفرق 250.0000. يجب ألا تكون مجلدات الإخراج موجودة. تأكيد الملكية وتأكيد البيانات الحساسة إلزاميان لكل ملف؛ أخفِ الهوية أولًا. الإقرار لا يثبت الملكية قانونيا.
+
+حافظ على سرية التقارير. قد تتضمن تقارير الجرد عناوين وصيغًا حساسة. تتضمن تقارير التوازن معرّفات القيود والعملة والمبالغ الأصلية. لا تحتوي السجلات إلا على رموز الخروج.
 
 `migrate --to production --out NEW_DIRECTORY` و`compliance --eta --out NEW_DIRECTORY` يعيدان 2 مع refusal.md. الأمر `generate --out NEW_DIRECTORY` يعيد 6. تُرفض بقية الأوامر غير المنفذة أيضًا. لا تُقرأ بيانات اعتماد ولا يُفتح اتصال بقاعدة بيانات. راجع مصلحة الضرائب المصرية للمتطلبات الرسمية؛ لا تقدم الأداة نصيحة محاسبية أو ضريبية أو قانونية.
 

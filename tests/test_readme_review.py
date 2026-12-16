@@ -51,6 +51,25 @@ class ReadmeReviewTests(unittest.TestCase):
         self.assertNotIn('إخفاقات سطر الأوامر', self.ar)
         self.assertNotIn('رموز 0', self.ar)
 
+    def test_quick_start_discloses_balance_fields(self):
+        for text, heading, fields in (
+            (self.en, '## Quick start', ('entry IDs', 'currency', 'source amounts')),
+            (self.ar, '## البدء السريع', ('معرّفات القيود', 'العملة', 'المبالغ الأصلية')),
+        ):
+            section = text.split(heading, 1)[1].split('\n## ', 1)[0]
+            for field in fields:
+                self.assertIn(field, section)
+
+    def test_launch_kit_uses_public_repository(self):
+        kit = build.gen_launch_md(self.src)
+        self.assertIn('github.com/' + self.src['product']['repo'], kit)
+        self.assertNotIn('Use after the repository is public', kit)
+        self.assertNotIn('with the real repository first', kit)
+
+    def test_funding_template_has_no_placeholder_accounts(self):
+        template = (ROOT / '.github/FUNDING.yml.template').read_text(encoding='utf-8')
+        self.assertNotRegex(template, r'_(USERNAME|SLUG|FUNDING_URL)\b')
+
     def test_version_claim_and_example_evidence(self):
         for text in (self.en, self.ar):
             self.assertNotIn('3.10+', text)

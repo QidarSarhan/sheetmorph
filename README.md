@@ -108,7 +108,9 @@ python -I skills/sheetmorph/scripts/sheetmorph.py inspect examples/demo_noor.csv
 python -I skills/sheetmorph/scripts/sheetmorph.py balance examples/demo_noor.csv --suspense 9999 --confirm-ownership --confirm-sensitive-data --out output-balance
 ```
 
-Expected from the [contracts](skills/sheetmorph/references/contracts.md) and [fictional fixture](examples/demo_noor.csv): inspect exits 0 and writes inspect.json/inspect.md/run.log. Balance exits 4 and reports JE-07 difference 250.0000. Output directories must not exist. Both confirmations are mandatory for every input; anonymize first. Confirmation is not legal proof of ownership. Reports may contain sensitive headers/formulas; logs contain only exit codes.
+Expected from the [contracts](skills/sheetmorph/references/contracts.md) and [fictional fixture](examples/demo_noor.csv): inspect exits 0 and writes inspect.json/inspect.md/run.log. Balance exits 4 and reports JE-07 difference 250.0000. Output directories must not exist. Both confirmations are mandatory for every input; anonymize first. Confirmation is not legal proof of ownership.
+
+Keep reports private. Inventory reports can include sensitive headers and formulas. Balance reports include entry IDs, currency and source amounts. Logs contain only exit codes.
 
 `migrate --to production --out NEW_DIRECTORY` and `compliance --eta --out NEW_DIRECTORY` return 2 with refusal.md; `generate --out NEW_DIRECTORY` returns 6. Any other unimplemented command also refuses. No credentials or database connection are opened. Consult the official Egyptian Tax Authority for official requirements; this tool provides no accounting, tax or legal advice.
 

@@ -5,9 +5,13 @@ from decimal import Decimal, InvalidOperation
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
+import stat
 import sys
+import tempfile
 import zipfile
 import zlib
 import xml.etree.ElementTree as ET
@@ -16,6 +20,7 @@ MAX_BYTES = 8 * 1024 * 1024
 MAX_EXPANDED = 32 * 1024 * 1024
 MAX_MEMBERS = 256
 MAX_CELLS = 100000
+MAX_REPORT_BYTES = 8 * 1024 * 1024
 DISCLAIMER = "Arithmetic review only; not accounting, legal or tax advice. No ETA integration."
 
 
@@ -42,6 +47,23 @@ def local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
+def check_parents(path, code):
+    for parent in reversed(path.parents):
+        try:
+            info = parent.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_reparse_tag", 0):
+            # Standard macOS aliases occur in system temporary paths.
+            if sys.platform == "darwin" and str(parent) in ("/tmp", "/var", "/etc") and parent.resolve() == Path("/private" + str(parent)):
+                continue
+            fail(code, ("E_OUTPUT" if code == 2 else "E_UNSAFE_FILE") + ": linked directory")
+
+
+def fingerprint(info):
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
 def read_source(path, ownership, sensitive):
     # Consent is checked before even statting or opening the source.
     if not ownership:
@@ -49,24 +71,40 @@ def read_source(path, ownership, sensitive):
     if not sensitive:
         fail(5, "E_PII: all inputs treated as potentially personal; anonymize and confirm separately")
     p = Path(path)
-    if p.is_symlink() or not p.is_file() or p.suffix.lower() not in (".csv", ".xlsx"):
+    check_parents(p, 5)
+    info = p.lstat()
+    if not stat.S_ISREG(info.st_mode) or p.suffix.lower() not in (".csv", ".xlsx"):
         fail(5, "E_UNSAFE_FILE: expected a regular CSV or XLSX file")
-    if p.stat().st_size > MAX_BYTES:
+    if info.st_size > MAX_BYTES:
         fail(5, "E_UNSAFE_FILE: input size limit")
-    with p.open("rb") as fh:
+
+    def open_source(filename, flags):
+        return os.open(filename, flags | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+
+    with open(p, "rb", opener=open_source) as fh:
+        opened = os.fstat(fh.fileno())
+        if opened.st_size != info.st_size or (os.name != "nt" and not os.path.samestat(opened, info)):
+            fail(5, "E_UNSAFE_FILE: source changed before read")
         data = fh.read(MAX_BYTES + 1)
+        if fingerprint(os.fstat(fh.fileno())) != fingerprint(opened) or fingerprint(p.lstat()) != fingerprint(info):
+            fail(5, "E_UNSAFE_FILE: source changed during read")
     if len(data) > MAX_BYTES:
         fail(5, "E_UNSAFE_FILE: input size limit")
+    if len(data) != info.st_size:
+        fail(5, "E_UNSAFE_FILE: incomplete source read")
     return p, data
 
 
 def csv_rows(data):
     try:
-        rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True))
+        rows, total = [], 0
+        for row in csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True):
+            total += len(row)
+            if total > MAX_CELLS or len(rows) >= MAX_CELLS:
+                fail(5, "E_UNSAFE_FILE: cell or row limit")
+            rows.append(row)
     except (UnicodeError, csv.Error):
         fail(2, "E_INPUT: expected UTF-8 comma-separated CSV")
-    if sum(len(row) for row in rows) > MAX_CELLS:
-        fail(5, "E_UNSAFE_FILE: cell limit")
     return rows
 
 
@@ -114,6 +152,17 @@ def xlsx_sheets(data):
             for si in roots["xl/sharedStrings.xml"]:
                 shared.append("".join(e.text or "" for e in si.iter() if local(e.tag) == "t"))
         result, total = [], 0
+        # Charge repeated references before building the full inventory.
+        remaining = MAX_REPORT_BYTES
+
+        def charge(*values):
+            nonlocal remaining
+            # Even the smallest header, formula or sheet has over 20 bytes
+            # of field names and punctuation in addition to its values.
+            remaining -= 20 + sum(len(value) for value in values)
+            if remaining < 0:
+                fail(5, "E_UNSAFE_FILE: report size limit")
+
         for sheet in roots["xl/workbook.xml"].iter():
             if local(sheet.tag) != "sheet":
                 continue
@@ -135,6 +184,7 @@ def xlsx_sheets(data):
                 cells.append(address)
                 for element in cell:
                     if local(element.tag) == "f":
+                        charge(address, element.text or "")
                         formulas.append({"cell": address, "formula": element.text or "", "status": "unresolved"})
                 if re.fullmatch(r"[A-Z]+1", address):
                     value = "".join(e.text or "" for e in cell.iter() if local(e.tag) in ("t", "v"))
@@ -146,8 +196,10 @@ def xlsx_sheets(data):
                             value = shared[index]
                         except (ValueError, IndexError):
                             fail(5, "E_UNSAFE_FILE: shared string index")
+                    charge(address, value)
                     headers.append({"cell": address, "value": value})
             dimension = next((e.get("ref", "") for e in roots[target] if local(e.tag) == "dimension"), "")
+            charge(sheet.get("name", ""), sheet.get("state", "visible"), dimension)
             result.append({"name": sheet.get("name", ""), "state": sheet.get("state", "visible"),
                            "declared_dimension": dimension, "cell_count": len(cells), "headers": headers,
                            "formulas": formulas})
@@ -206,16 +258,55 @@ def balance(path, data, suspense):
             "policy": "Exact decimal arithmetic; no rounding or automatic correction. Each row is an explicitly mapped equation, not inferred journal semantics."}
 
 
-def write_report(folder, name, report, code):
-    # A fresh directory prevents overwrites, including source/report collisions.
+def check_output(out):
+    check_parents(out, 2)
+    try:
+        out.lstat()
+    except FileNotFoundError:
+        return
+    fail(2, "E_OUTPUT: output directory must not exist")
+
+
+def write_report(folder, name, report, code, verify=None):
     out = Path(folder)
-    if out.exists() or out.is_symlink():
-        fail(2, "E_OUTPUT: output directory must not exist")
-    out.mkdir(parents=True)
-    payload = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
-    (out / (name + ".json")).write_text(payload, encoding="utf-8")
-    (out / (name + ".md")).write_text("# SheetMorph " + name + "\n\n" + DISCLAIMER + "\n\n```json\n" + payload + "```\n", encoding="utf-8")
-    (out / "run.log").write_text("sheetmorph: exit %d\n" % code, encoding="utf-8")
+    check_output(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    prefix = ("# SheetMorph " + name + "\n\n" + DISCLAIMER + "\n\n```json\n").encode("utf-8")
+    suffix = b"\n```\n"
+    remaining = MAX_REPORT_BYTES - len(prefix) - len(suffix)
+    encoder = json.JSONEncoder(ensure_ascii=False, indent=2, sort_keys=True)
+    # Publish all three closed files together, including on refusal/error paths.
+    stage = Path(tempfile.mkdtemp(dir=str(out.parent), prefix=".sheetmorph-"))
+    try:
+        with (stage / (name + ".json")).open("xb") as raw, (stage / (name + ".md")).open("xb") as md:
+            md.write(prefix)
+            for piece in encoder.iterencode(report):
+                chunk = piece.encode("utf-8")
+                remaining -= len(chunk)
+                if remaining < 0:
+                    fail(5, "E_UNSAFE_FILE: report size limit")
+                raw.write(chunk)
+                md.write(chunk)
+            raw.write(b"\n")
+            md.write(suffix)
+        (stage / "run.log").write_bytes(("sheetmorph: exit %d\n" % code).encode("ascii"))
+        if verify:
+            verify()
+        check_output(out)
+        os.replace(stage, out)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def record_error(folder, reason, code):
+    # write_report checks the destination before any write, even for errors.
+    try:
+        write_report(folder, "error", {"reason": reason, "disclaimer": DISCLAIMER}, code)
+    except (Failure, OSError):
+        pass
+    print(reason, file=sys.stderr)
+    return code
 
 
 def main(argv=None):
@@ -242,9 +333,9 @@ def main(argv=None):
         args.input = args.input or args.input_option
         if unknown or not args.input:
             fail(2, "E_INPUT: unknown option or missing source")
-        if Path(args.out).exists() or Path(args.out).is_symlink():
-            fail(2, "E_OUTPUT: output directory must not exist")
+        check_output(Path(args.out))
         path, data = read_source(args.input, args.confirm_ownership, args.confirm_sensitive_data)
+        snapshot = fingerprint(path.lstat())
         before = hashlib.sha256(data).hexdigest()
         report = inspect(path, data) if args.command == "inspect" else balance(path, data, args.suspense)
         # Re-read under the same bounded read path to detect concurrent changes.
@@ -255,26 +346,20 @@ def main(argv=None):
         report.update({"sha256_before": before, "sha256_after": after, "ownership_confirmed": True,
                        "sensitive_data_confirmed": True, "disclaimer": DISCLAIMER})
         code = (3 if report.get("formula_count") else 0) if args.command == "inspect" else (0 if report["balanced"] else 4)
-        write_report(args.out, args.command, report, code)
+
+        def verify_source():
+            check_parents(path, 5)
+            if fingerprint(path.lstat()) != snapshot:
+                fail(5, "E_UNSAFE_FILE: source changed during analysis")
+
+        write_report(args.out, args.command, report, code, verify_source)
         print("sheetmorph: %s (exit %d)" % (args.command, code))
         return code
     except Failure as exc:
         # Error records contain fixed messages only; never raw cells or filenames.
-        if not Path(args.out).exists():
-            try:
-                write_report(args.out, "error", {"reason": str(exc), "disclaimer": DISCLAIMER}, exc.code)
-            except (Failure, OSError):
-                pass
-        print(str(exc), file=sys.stderr)
-        return exc.code
+        return record_error(args.out, str(exc), exc.code)
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError):
-        if not Path(args.out).exists():
-            try:
-                write_report(args.out, "error", {"reason": "E_UNSAFE_FILE: unreadable input or output", "disclaimer": DISCLAIMER}, 5)
-            except (Failure, OSError):
-                pass
-        print("E_UNSAFE_FILE: unreadable input or output", file=sys.stderr)
-        return 5
+        return record_error(args.out, "E_UNSAFE_FILE: unreadable input or output", 5)
 
 
 if __name__ == "__main__":

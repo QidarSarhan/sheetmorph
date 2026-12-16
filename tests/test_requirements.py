@@ -108,6 +108,85 @@ class Requirements(unittest.TestCase):
         with patch.object(sm, "MAX_CELLS", 1):
             self.assertEqual(self.run_command(output="cells"), 5)
 
+    def test_repeated_shared_strings_fail_before_report_serialization(self):
+        cells = ''.join('<c r="%s1" t="s"><v>0</v></c>' % c for c in "ABCDE")
+        path = self.workbook(extra={
+            "xl/sharedStrings.xml": "<sst><si><t>%s</t></si></sst>" % ("x" * 1000),
+            "xl/worksheets/sheet1.xml": "<worksheet>%s</worksheet>" % cells,
+        })
+        with patch.object(sm, "MAX_REPORT_BYTES", 4096):
+            with self.assertRaisesRegex(sm.Failure, "report size limit"):
+                sm.xlsx_sheets(path.read_bytes())
+            self.assertEqual(self.run_command(source=path), 5)
+        self.assertIn("report size limit", (self.root / "out/error.json").read_text())
+        self.assertFalse((self.root / "out/inspect.json").exists())
+
+    def test_report_limit_counts_utf8_escaping_and_markdown_wrapper(self):
+        self.source.write_bytes(('مرحبا\t' * 100 + '\n').encode('utf-8'))
+        self.assertEqual(self.run_command(output="baseline"), 0)
+        size = (self.root / "baseline/inspect.md").stat().st_size
+        with patch.object(sm, "MAX_REPORT_BYTES", size):
+            self.assertEqual(self.run_command(output="exact"), 0)
+        with patch.object(sm, "MAX_REPORT_BYTES", size - 1):
+            self.assertEqual(self.run_command(), 5)
+        self.assertEqual(sorted(p.name for p in (self.root / "out").iterdir()),
+                         ["error.json", "error.md", "run.log"])
+        self.assertFalse(list(self.root.glob(".sheetmorph-*")))
+
+    def test_blank_csv_rows_cannot_bypass_limit(self):
+        self.source.write_bytes(b"\n\n\n")
+        with patch.object(sm, "MAX_CELLS", 2):
+            self.assertEqual(self.run_command(), 5)
+
+    def test_linked_source_and_output_parents_are_refused(self):
+        target = self.root / "outside"
+        target.mkdir()
+        (target / "book.csv").write_bytes(b"private\n")
+        link = self.root / "redirect"
+        try:
+            link.symlink_to(target, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("directory symlinks unavailable")
+        self.assertEqual(self.run_command(source=link / "book.csv"), 5)
+        for cmd in ("inspect", "generate"):
+            self.assertEqual(self.run_command(cmd, output="redirect/report"), 2)
+        self.assertFalse((target / "report").exists())
+
+    def test_report_publish_failure_leaves_no_partial_directory(self):
+        with patch.object(sm.os, "replace", side_effect=OSError("interrupted")):
+            with self.assertRaises(OSError):
+                sm.write_report(self.root / "out", "inspect", {}, 0)
+        self.assertFalse((self.root / "out").exists())
+        self.assertFalse(list(self.root.glob(".sheetmorph-*")))
+
+    def test_change_after_second_read_blocks_publication(self):
+        original = sm.read_source
+        calls = []
+
+        def change_source(*args):
+            result = original(*args)
+            calls.append(True)
+            if len(calls) == 2:
+                self.source.write_bytes(b"changed\n")
+            return result
+
+        with patch.object(sm, "read_source", side_effect=change_source):
+            self.assertEqual(self.run_command(), 5)
+        self.assertIn("source changed", (self.root / "out/error.json").read_text())
+        self.assertFalse((self.root / "out/inspect.md").exists())
+
+    def test_concurrent_output_creation_preserves_other_writer(self):
+        out = self.root / "out"
+
+        def competing_writer():
+            out.mkdir()
+            (out / "run.log").write_bytes(b"other")
+
+        with self.assertRaisesRegex(sm.Failure, "must not exist"):
+            sm.write_report(out, "inspect", {}, 0, competing_writer)
+        self.assertEqual((out / "run.log").read_bytes(), b"other")
+        self.assertFalse(list(self.root.glob(".sheetmorph-*")))
+
     def test_fr17_production_request_refuses_without_reading_input(self):
         with patch.object(sm, "read_source", side_effect=AssertionError("read")):
             self.assertEqual(self.run_command("migrate", ["--to", "production"]), 2)

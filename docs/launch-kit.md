@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/sheetmorph` with the real repository first. Every number below comes from `product.json`.
+Use the fictional demo to illustrate the checks in `QidarSarhan/sheetmorph`. The figures below come from `product.json`.
 
 ## One-line tagline
 
