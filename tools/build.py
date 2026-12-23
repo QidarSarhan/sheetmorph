@@ -400,7 +400,7 @@ VENDORS = [
                "Copilot CLI: run `copilot skill list` and check that `{name}` is listed."]},
     {"dir": "skills-cli", "title": "skills CLI (skills.sh)", "layout": "none", "status": "tested",
      "steps": ["`npx skills add {repo}` installs the skill into whichever agents the CLI detects on your machine.",
-               "There is nothing to copy from this folder; it exists so every tool has one place to look."],
+               "The CLI downloads the skill directly. You do not need to copy files from this folder."],
      "note": "Run the command from the project where you want to use the skill."},
     {"dir": "antigravity", "title": "Google Antigravity (IDE, app, CLI)", "layout": "skill", "status": "docs",
      "steps": ["Copy `{name}` to `.agents/skills/{name}` in your workspace (the older `.agent/skills/` still works).",
@@ -677,7 +677,7 @@ def gen_social_svg(src):
     return o + "</svg>\n"
 
 
-# ---------------------------------------------------------------- story, animation, SEO, launch kit
+# ---------------------------------------------------------------- diagrams, repository description and example posts
 
 def seo_topics(src):
     out = []
@@ -976,7 +976,7 @@ def _swap(current, start, end, block, what):
 
 
 def render_readme(src, current, lang="en"):
-    # Whole-page sources keep review fixes reproducible outside marker blocks too.
+    # Render the whole page so edits outside the marker blocks are included.
     current = _read_text(os.path.join(ROOT, "docs", "README.%s.md.in" % lang))
     limits = src["product"]["limits_ar" if lang == "ar" else "limits"]
     current = current.replace("{{limits}}", "\n\n".join("- " + item for item in limits))

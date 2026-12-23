@@ -4,7 +4,7 @@
 Status: Run the build check for package layout. For client discovery, follow the steps below in a fresh session and invoke the skill.
 
 1. `npx skills add QidarSarhan/sheetmorph` installs the skill into whichever agents the CLI detects on your machine.
-2. There is nothing to copy from this folder; it exists so every tool has one place to look.
+2. The CLI downloads the skill directly. You do not need to copy files from this folder.
 
 Note: Run the command from the project where you want to use the skill.
 
