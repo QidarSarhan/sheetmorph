@@ -14,8 +14,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://qidarsarhan.github.io/sheetmorph/" />
 <meta property="og:image" content="https://qidarsarhan.github.io/sheetmorph/og.png" />
-<meta property="og:image:width" content="1280" />
-<meta property="og:image:height" content="640" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_US" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2276%22%20height%3D%2284%22%20viewBox%3D%220%200%2076%2084%22%20color%3D%22%239a3026%22%20role%3D%22img%22%3E%3Ctitle%3ESheetMorph%3C%2Ftitle%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M7%2020h16v14H7zM28%2020h16v14H28zM49%2020l20-7v14l-20%207zM7%2039h16v14H7zM28%2039h16v14H28zM49%2039l20-7v14l-20%207zM7%2058h16v14H7zM28%2058h16v14H28zM49%2058l20-7v14l-20%207z%22%2F%3E%3C%2Fsvg%3E" />
 <script type="application/ld+json">
@@ -469,7 +469,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 <div class="check-row"><strong class="check">Check complete</strong><span class="mismatch">Out of balance</span><span class="difference">Expected difference <bdi>250.0000 EGP</bdi></span></div>
 </div>
 <figcaption id="demo-caption">Illustrative view of a fictional Noor company fixture. The labels shown are not the tool's literal output (it prints <code>sheetmorph: balance (exit 4)</code>); the README documents the expected result.</figcaption>
-<details class="catch"><summary>View command and expected result</summary><pre dir="ltr"><code>$ python -I skills/sheetmorph/scripts/sheetmorph.py balance examples/demo_noor.csv --suspense 9999 --confirm-ownership --confirm-sensitive-data --out output-balance
+<details class="catch"><summary>View command and expected result</summary><p>Run from the repository root with a new output directory named <code>output-balance</code>.</p><pre dir="ltr"><code>python -I skills/sheetmorph/scripts/sheetmorph.py balance examples/demo_noor.csv --suspense 9999 --confirm-ownership --confirm-sensitive-data --out output-balance
 </code></pre><p>Expected exit code <bdi>4</bdi> · Recorded run unavailable</p></details>
 </figure>
   <section id="how">
@@ -481,11 +481,11 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
     </div>
   </section>
   <section id="agents">
-    <h2>Agent adapters</h2><p class="muted">The product includes these local draft layouts. Live installation and agent compatibility are unverified.</p>
+    <h2>Agent adapters</h2><p class="muted">SheetMorph includes setup instructions for these agents and tools. Live installation and agent compatibility are unverified.</p>
     <ul class="agents"><li><bdi>Claude.ai</bdi></li><li><bdi>Claude Code</bdi></li><li><bdi>ChatGPT</bdi></li><li><bdi>OpenAI Codex</bdi></li><li><bdi>Gemini</bdi></li><li><bdi>Gemini CLI</bdi></li><li><bdi>OpenCode</bdi></li><li><bdi>GitHub Copilot</bdi></li><li><bdi>skills CLI</bdi></li><li><bdi>Google Antigravity</bdi></li><li><bdi>AGENTS.md</bdi></li></ul>
   </section>
   <section id="install">
-    <h2>Local setup</h2><p class="muted">From your local copy, follow the indicated adapter file. The repository identifier is a placeholder. <bdi>QidarSarhan/sheetmorph</bdi></p>
+    <h2>Local setup</h2><p class="muted">From your local copy, follow the indicated adapter file. The skills CLI command uses <bdi>QidarSarhan/sheetmorph</bdi>.</p>
     <pre dir="ltr"><code>npx skills add QidarSarhan/sheetmorph</code></pre>
     <div class="setup"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Agent adapters">
       <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0"><bdi>Claude.ai</bdi></button>
@@ -500,24 +500,24 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
       <button type="button" role="tab" id="tab-9" aria-controls="panel-9" aria-selected="false" tabindex="-1"><bdi>Google Antigravity</bdi></button>
       <button type="button" role="tab" id="tab-10" aria-controls="panel-10" aria-selected="false" tabindex="-1"><bdi>AGENTS.md</bdi></button>
     </div>
-    <div class="panels"><div class="tab-panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/claude/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/claude-code/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/chatgpt/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/codex/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/gemini/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/gemini-cli/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/opencode/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-7" aria-labelledby="tab-7" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/github-copilot/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-8" aria-labelledby="tab-8" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/skills-cli/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-9" aria-labelledby="tab-9" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>vendors/antigravity/INSTALL.md</code></pre></div>
-    <div class="tab-panel" role="tabpanel" id="panel-10" aria-labelledby="tab-10" tabindex="0" hidden="hidden"><p>Review the local draft instructions in the following file.</p><pre dir="ltr"><code>adapters/AGENTS.snippet.md</code></pre></div>
+    <div class="panels"><div class="tab-panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/claude/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/claude-code/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/chatgpt/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/codex/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/gemini/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/gemini-cli/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/opencode/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-7" aria-labelledby="tab-7" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/github-copilot/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-8" aria-labelledby="tab-8" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/skills-cli/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-9" aria-labelledby="tab-9" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>vendors/antigravity/INSTALL.md</code></pre></div>
+    <div class="tab-panel" role="tabpanel" id="panel-10" aria-labelledby="tab-10" tabindex="0" hidden="hidden"><p>Follow the setup instructions in this file.</p><pre dir="ltr"><code>adapters/AGENTS.snippet.md</code></pre></div>
 </div></div>
   </section>
   <section id="evidence">
     <h2>Evidence</h2>
     <div class="evidence-list">
       <article class="card"><bdi class="label">DOCUMENTED</bdi><h3>Formula inventory</h3><p>XLSX formulas remain unresolved and make the inventory incomplete.</p><p><code dir="ltr">product.json</code></p></article>
-      <article class="card"><bdi class="label">PARTIAL</bdi><h3>Local test suite</h3><p>The local test suite exists as drafted source. No passing run is claimed.</p><p><code dir="ltr">tests/</code></p></article>
+      <article class="card"><bdi class="label">PARTIAL</bdi><h3>Local test suite</h3><p>The tests cover synthetic workbooks and balance checks. They pass in CI on Ubuntu, Windows and macOS.</p><p><code dir="ltr">tests/</code></p></article>
       <article class="card"><bdi class="label">UNVERIFIED</bdi><h3>Live agent installation</h3><p>The adapter layouts are documented. Installation in live clients is unverified.</p><p><code dir="ltr">README.md</code></p></article>
     </div>
   </section>
@@ -527,7 +527,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
       <li>No formula interpretation, business-rule YAML, circular-reference detection, human rule review or decision ledger. CSV fields are literal text.</li>
       <li>No schema inference, transliteration, Laravel/Odoo code or framework tests, migration, database writes, credentials, Google API, invoices, signatures, QR or ETA compliance.</li>
       <li>No XLS, protected/encrypted, macro/active-content or externally linked workbooks. All inputs require sensitive-data confirmation; no PII detection or anonymization. File checks do not prove safety.</li>
-      <li>Arithmetic balance does not prove correctness. Runtime compatibility, accuracy, performance and usability have not been measured. The temporary name has a documented collision.</li>
+      <li>Arithmetic balance does not prove correctness. CI covers several Python versions on Ubuntu, Windows and macOS. Accuracy, performance and usability remain unmeasured. Earlier research found another use of the name SheetMorph.</li>
     </ul>
   </section>
 
