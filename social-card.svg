@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img"><title>SheetMorph · Offline spreadsheet inventory and balance checks</title><defs><pattern id="cells" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eee6de" stroke-width="2"/></pattern></defs><path fill="#fbf7f2" d="M0 0h1200v630H0z"/><path fill="url(#cells)" d="M0 0h1200v558H0z"/><g color="#9a3026" transform="translate(68 63)"><path fill="currentColor" d="M7 20h16v14H7zM28 20h16v14H28zM49 20l20-7v14l-20 7zM7 39h16v14H7zM28 39h16v14H28zM49 39l20-7v14l-20 7zM7 58h16v14H7zM28 58h16v14H28zM49 58l20-7v14l-20 7z"/></g><g font-family="Century Gothic, Avenir Next, Trebuchet MS, sans-serif" fill="#272222"><text x="154" y="119" font-size="36" font-weight="700">SheetMorph</text><text x="73" y="222" font-size="70" font-weight="700">See what’s in your workbook.</text><text x="73" y="303" font-size="70" font-weight="700" fill="#9a3026">Check what adds up.</text><rect x="76" y="359" width="1048" height="142" rx="12" fill="#fffdfa" stroke="#d9c9bf"/><path fill="#ffc5b6" d="M88 360h1024q11 0 11 11v42H77v-42q0-11 11-11z"/><path d="M338 360v140m262-140v140m262-140v140M77 413h1046" fill="none" stroke="#d9c9bf"/><g font-size="21" font-weight="700"><text x="100" y="394">ENTRY</text><text x="363" y="394">ASSETS</text><text x="625" y="394">LIABILITIES</text><text x="887" y="394">EQUITY</text></g><g font-size="27" font-family="Consolas, monospace"><text x="100" y="468">JE-07</text><text x="363" y="468">1000.0000</text><text x="625" y="468">500.0000</text><text x="887" y="468">250.0000</text></g><path fill="#292526" d="M0 558h1200v72H0z"/><text x="76" y="603" fill="#fbf7f2" font-size="22">Offline spreadsheet inventory and balance checks</text><text x="1124" y="603" fill="#ffb199" font-size="22" text-anchor="end">OmniMesh</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>SheetMorph — Out of balance?</title>
+<desc>demo_noor.csv, row 2. Assets of 1,000 minus liabilities of 500 and equity of 250 leave a difference of 250 EGP.</desc>
+<defs>
+<linearGradient id="sun" x2=".75" y2="1"><stop stop-color="#ff501f"/><stop offset=".6" stop-color="#ff8359"/><stop offset="1" stop-color="#ff5728"/></linearGradient>
+<linearGradient id="page" x2="1" y2=".06"><stop stop-color="#ffdbb7"/><stop offset=".21" stop-color="#fffdf5"/><stop offset=".4" stop-color="#f2cdaf"/><stop offset=".68" stop-color="#fffdf6"/><stop offset="1" stop-color="#f5ba94"/></linearGradient>
+<filter id="shade" x="-30%" y="-50%" width="160%" height="210%"><feDropShadow dx="0" dy="17" stdDeviation="14" flood-color="#782607" flood-opacity=".54"/></filter>
+<path id="surface" d="M-40 189 C190 136 293 334 563 239 S934 153 1240 207 L1240 512 C933 461 833 406 509 523 S112 470 -40 505Z"/>
+</defs>
+<rect fill="url(#sun)" width="1200" height="630"/>
+<g fill="#22130f">
+<text x="51" y="121" font-family="Georgia,serif" font-size="104" letter-spacing="-6">Out of <tspan font-style="italic">balance?</tspan></text>
+<g transform="translate(900 67) scale(1.15)"><path d="M2 8 14 2h27l-12 6Zm0 3h27l12-6v9l-12 6H2l12-6h12l6-3H2zm0 12h27l12-6v9l-12 6H2l12-6h12l6-3H2Zm0 12h27l12-6v3l-12 6H2Z"/></g>
+<text x="961" y="100" font-family="Arial,sans-serif" font-size="32" letter-spacing="-1.7" font-weight="bold">SheetMorph</text>
+</g>
+<g stroke="#b4572e" stroke-width="1.2" fill="#ffd5ae">
+<use href="#surface" transform="translate(0 19)" filter="url(#shade)"/>
+<use href="#surface" transform="translate(0 12)"/><use href="#surface" transform="translate(0 6)"/>
+<use fill="url(#page)" stroke="#fff5d8" href="#surface"/>
+</g>
+<g stroke="#834724" stroke-opacity=".5" fill="none">
+<path d="M-40 228C190 175 287 373 556 278 S934 192 1240 246 M-40 290C190 237 270 435 546 340 S934 254 1240 308 M-40 374C190 321 254 519 529 424 S934 338 1240 392"/>
+<path d="M73 183L-40 496M288 239L175 521 M494 258L395 552 M707 193L649 474 M903 166L882 449 M1102 183L1122 488"/>
+</g>
+<path d="M250 335 Q380 398 546 340 Q620 313 687 296 L670 380 Q610 395 529 424 Q355 484 218 415Z" fill="#ff5f263b" stroke="#c3340f" stroke-width="2"/>
+<path d="M687 296Q786 270 896 267 L890 351 Q776 353 670 380Z" fill="#ff5b2c" stroke="#22130f" stroke-width="3"/>
+<g font-family="Consolas,monospace" font-weight="bold" fill="#301a10" text-anchor="middle">
+<g font-size="18"><text x="167" y="230">A</text><text x="376" y="287">B</text><text x="596" y="249">C</text><text x="804" y="198">D</text><text x="998" y="195">E</text></g>
+<g font-size="24"><text transform="translate(151 280) rotate(16)">entry_id</text><text transform="translate(359 337) rotate(5)">assets</text><text transform="translate(586 300) rotate(-18)">liabilities</text><text transform="translate(792 247) rotate(-7)">equity</text><text transform="translate(1000 248) rotate(6)">currency</text></g>
+<g font-size="39"><text transform="translate(126 357) rotate(16)">JE-07</text><text transform="translate(336 417) rotate(5)">1,000</text><text transform="translate(563 379) rotate(-18)">500</text><text transform="translate(783 325) rotate(-7)">250</text><text transform="translate(1005 326) rotate(6)">EGP</text></g>
+</g>
+<g fill="#22130f"><path d="M783 359v72" stroke="#22130f" stroke-width="3"/><circle cx="783" cy="359" r="6"/>
+<rect x="580" y="422" width="404" height="123" rx="17" filter="url(#shade)"/>
+<path d="M768 424l15-15 15 15Z"/></g>
+<text x="782" y="482" text-anchor="middle" fill="#fff8e9" font-family="Arial,sans-serif" font-size="44" letter-spacing="-1.6">Off by <tspan font-weight="700">250 EGP</tspan></text>
+<text x="782" y="520" text-anchor="middle" fill="#ffe0c6" font-family="Consolas,monospace" font-size="21">Row 2 · JE-07 · B2 − C2 − D2</text>
+<text x="53" y="600" fill="#22130f" font-family="Consolas,monospace" font-weight="bold" font-size="22">demo_noor.csv</text></svg>

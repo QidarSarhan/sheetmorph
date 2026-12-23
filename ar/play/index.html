@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SheetMorph · سباق التوازن</title>
+<link rel="canonical" href="https://qidarsarhan.github.io/sheetmorph/ar/play/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/sheetmorph/play/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/sheetmorph/ar/play/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/sheetmorph/play/">
+<meta property="og:image" content="https://qidarsarhan.github.io/sheetmorph/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:image:alt" content="يعرض SheetMorph فرقًا قدره 250 جنيهًا في الصف الثاني من ملف demo_noor.csv.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/sheetmorph/og.png">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../sprint.js"></script></head>
+<body class="sprint"><header class="wrap"><a href="../index.html"><span dir="ltr" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40" fill="currentColor" aria-hidden="true"><path d="M2 8 14 2h27l-12 6Zm0 3h27l12-6v9l-12 6H2l12-6h12l6-3H2zm0 12h27l12-6v9l-12 6H2l12-6h12l6-3H2Zm0 12h27l12-6v3l-12 6H2Z"/></svg>SheetMorph</span></a><a class="lang" href="../../play/index.html" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true" class="i" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a></header>
+<main><h1>سباق التوازن</h1>
+<p>اسحب رقمًا إلى أحد الجانبين، أو حدّده واضغط السهم الأيمن أو الأيسر. أبقِ الفرق أقل من 5 عند انتهاء الوقت.</p>
+<div class="arena" id="canvasContainer"><div class="hud">
+<span>النقاط <b id="sc">0</b></span><span>الجولة <b id="wv">1</b></span><span>الوقت <b id="tm">30</b></span><span>المحاولات <b id="hp">3</b></span></div>
+<div id="meter"></div><div id="weightArea" dir="ltr"></div>
+<div id="c" class="rig" dir="ltr"><div id="beam">
+<button data-pan="left">اليسار<b id="left">0</b></button>
+<button data-pan="right">اليمين<b id="right">0</b></button>
+</div><div class="hub">الفرق<b id="gap">0</b></div></div>
+<div id="trail" dir="ltr"><span id="leftTrail"></span><span id="rightTrail"></span></div>
+<div id="message" role="status"></div>
+<div id="gameOver" hidden><h2 id="msg">انتهت اللعبة</h2><p id="finalScore"></p><button class="cta" id="restartBtn">حاول مجددًا</button></div>
+</div><div class="bar"><button class="cta" id="start">ابدأ (Enter)</button><button id="pause" disabled>توقّف مؤقتًا (P)</button></div>
+<p class="note">مدة كل جولة 30 ثانية. إذا بلغ الفرق 5 أو أكثر، تخسر محاولة وتبدأ سلسلة انتصارات جديدة.</p>
+<div class="sr" id="live" aria-live="polite"></div></main></body></html>
