@@ -1,24 +1,24 @@
-# Launch kit (generated)
+# Example posts
 
-Use the fictional demo to illustrate the checks in `QidarSarhan/sheetmorph`. The figures below come from `product.json`.
+Public repository: `QidarSarhan/sheetmorph`
 
-## One-line tagline
+## Short description
 
 Offline workbook inventory and explicit balance checks
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 Show HN: SheetMorph - Offline workbook inventory and explicit balance checks
 
-## X / short post (under 280 characters)
+## Short post
 
 SheetMorph: Offline workbook inventory and explicit balance checks Open source, Apache-2.0. github.com/QidarSarhan/sheetmorph
 
-## LinkedIn post (English)
+## English overview
 
 Workbook structure and accounting assumptions need explicit review before migration.
 
-The supplied study identifies unresolved extraction and migration risks; this release addresses inventory and explicit arithmetic only.
+A list of sheets and columns cannot tell you what a formula means or how to migrate the data.
 
 SheetMorph: SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.
 
@@ -26,26 +26,24 @@ Facts: 1 standard-library script; 0 runtime dependencies. Apache-2.0, open sourc
 
 github.com/QidarSarhan/sheetmorph
 
-## منشور بالعربية
+## نبذة بالعربية
 
 قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح.
 
-تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه السلسلة من الإصدارات على الجرد والحساب وفق معادلات محددة صراحةً.
+لا تكفي قائمة الأوراق والأعمدة لفهم معنى الصيغ أو تحديد كيفية ترحيل البيانات.
 
 يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.
 
-راجع الدليل قبل الاعتماد على النتيجة.
+قارن الفروق الواردة في التقرير بالقيود الأصلية.
 
 github.com/QidarSarhan/sheetmorph
 
-## Talking points
+## What you can check
 
 - **Trace the input**: Reports include before and after hashes and source row references for balance entries.
 - **Expose uncertainty**: XLSX formulas remain unresolved and make inventory incomplete.
 - **Keep decisions explicit**: No source correction, inferred accounting semantics or production migration.
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/sheetmorph/SKILL.md)

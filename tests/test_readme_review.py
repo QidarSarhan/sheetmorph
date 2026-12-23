@@ -1,4 +1,4 @@
-"""Regression checks for the SheetMorph README review (not executed in sandbox)."""
+"""Check the generated SheetMorph README in both languages."""
 import json
 from pathlib import Path
 import re
@@ -82,8 +82,8 @@ class ReadmeReviewTests(unittest.TestCase):
         self.assertIn('إصدارات Python المذكورة في صف الاختبارات أعلاه', self.ar)
         self.assertIn('references are in English', self.en)
         self.assertIn('باللغة الإنجليزية', self.ar)
-        self.assertIn('documented name collision', self.en)
-        self.assertIn('تصادم موثق', self.ar)
+        self.assertIn('Another project uses the same name', self.en)
+        self.assertIn('يستخدم مشروع آخر الاسم نفسه', self.ar)
 
     def test_install_localization_retains_paths_and_status(self):
         self.assertIn('للتحقق من اكتشاف المهارة', self.ar)

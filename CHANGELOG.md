@@ -2,9 +2,9 @@
 
 ## [0.1.2] - 2026-12-08
 
-- Corrected the publication status wording in the README, skill, security policy and manifest: the project is published, and the text no longer says it is a local draft or that no release exists.
-- Documented the scope of trademark and independent review evidence.
-- Removed the stale 'No release exists' text from the command-line help.
+- Updated the README, skill, security policy and manifest to identify the public release.
+- Clarified that the repository documents no formal trademark clearance or independent security review.
+- Corrected the release status in the command-line help.
 
 ## [0.1.1] - 2026-12-06
 

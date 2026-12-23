@@ -47,25 +47,25 @@
   ],
   "story": {
     "problem": "Workbook structure and accounting assumptions need explicit review before migration.",
-    "gap": "The supplied study identifies unresolved extraction and migration risks; this release addresses inventory and explicit arithmetic only.",
+    "gap": "A list of sheets and columns cannot tell you what a formula means or how to migrate the data.",
     "solution": "SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.",
     "value": [
       {"title": "Trace the input", "detail": "Reports include before and after hashes and source row references for balance entries."},
       {"title": "Expose uncertainty", "detail": "XLSX formulas remain unresolved and make inventory incomplete."},
       {"title": "Keep decisions explicit", "detail": "No source correction, inferred accounting semantics or production migration."}
     ],
-    "motivation": "Review the evidence before relying on the result."
+    "motivation": "Check the reported differences against the original entries."
   },
   "story_ar": {
     "problem": "قبل الترحيل، يلزم فحص بنية المصنف ومراجعة الافتراضات المحاسبية بوضوح.",
-    "gap": "تشير الدراسة إلى مخاطر في الاستخراج والترحيل ما زالت قائمة. وتقتصر هذه السلسلة من الإصدارات على الجرد والحساب وفق معادلات محددة صراحةً.",
+    "gap": "لا تكفي قائمة الأوراق والأعمدة لفهم معنى الصيغ أو تحديد كيفية ترحيل البيانات.",
     "solution": "يوفر SheetMorph سكربتًا محليًا يعتمد على المكتبة القياسية لإجراء جرد محدود وفحص معادلات محددة صراحةً.",
     "value": [
       {"title": "تتبّع المدخلات", "detail": "تورد التقارير بصمة المدخل قبل التحليل وبعده، وتشير إلى الصفوف المعنية بفحص التوازن."},
       {"title": "إظهار عدم اليقين", "detail": "تظل صيغ المصنف دون حل، ويظل الجرد ناقصًا إذا اشتمل المصنف عليها."},
       {"title": "قرارات صريحة", "detail": "لا تصحح الأداة المصنف الأصلي، ولا تستنتج دلالات محاسبية، ولا تُجري ترحيلًا في بيئة الإنتاج."}
     ],
-    "motivation": "راجع الدليل قبل الاعتماد على النتيجة."
+    "motivation": "قارن الفروق الواردة في التقرير بالقيود الأصلية."
   },
   "brand": {
     "background": "#292526",

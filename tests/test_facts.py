@@ -1,4 +1,4 @@
-"""Facts and fictional demo contract, adapted from the sibling facts test."""
+"""Check the product facts and the fictional demo contract."""
 import ast
 import json
 import os

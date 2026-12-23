@@ -1,6 +1,6 @@
 # SheetMorph
 
-**Offline spreadsheet inventory and explicit accounting-equation checks.** Earlier project research recorded a documented name collision.
+**Offline spreadsheet inventory and explicit accounting-equation checks.** Another project uses the same name. Check that you are installing from `QidarSarhan/sheetmorph`.
 
 **Status** · [v0.1.2 — public release](https://github.com/QidarSarhan/sheetmorph/releases/tag/v0.1.2)
 
@@ -16,23 +16,23 @@
 
 ![SheetMorph animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Inspect workbooks and check balances
 
-![Problem, gap, solution, value: SheetMorph](docs/story.svg)
+![Inspect workbooks and check balances: SheetMorph](docs/story.svg)
 
 **The problem.** Workbook structure and accounting assumptions need explicit review before migration.
 
-**The gap.** The supplied study identifies unresolved extraction and migration risks; this release addresses inventory and explicit arithmetic only.
+**Context.** A list of sheets and columns cannot tell you what a formula means or how to migrate the data.
 
-**The solution.** SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.
+**How it works.** SheetMorph provides a local standard-library script for bounded inventory and explicitly mapped balance checks.
 
-**The value:**
+**Results:**
 
 - **Trace the input.** Reports include before and after hashes and source row references for balance entries.
 - **Expose uncertainty.** XLSX formulas remain unresolved and make inventory incomplete.
 - **Keep decisions explicit.** No source correction, inferred accounting semantics or production migration.
 
-> Review the evidence before relying on the result.
+> Check the reported differences against the original entries.
 
 ## Come build with us, no stress
 
@@ -44,9 +44,9 @@ Small things count: a typo, a clearer sentence, a new test case. Nobody is grade
 
 Inventory lists sheets, declared dimensions, first-row headers, formula text, visibility and source hashes. XLSX formulas are unresolved: no evaluation or business-rule extraction. CSV fields are literal text. Balance checks each supplied assets = liabilities + equity equation independently with exact decimals, reports the difference and annotates a suspense account without posting or changing anything. Arithmetic balance does not establish accounting correctness.
 
-## How it compares
+## Before a migration
 
-The evidence pack identifies separate formula, migration and framework-generation needs. This release does not implement that full chain. No competitor comparison or superiority is claimed.
+Review formula text and column mappings yourself. SheetMorph does not evaluate formulas, migrate records or generate application code.
 
 ## Installation adapters
 
@@ -116,7 +116,7 @@ Keep reports private. Inventory reports can include sensitive headers and formul
 
 See [contracts and exit codes](skills/sheetmorph/references/contracts.md) and [limits](skills/sheetmorph/references/limits.md). Missing consent/unsafe files return 5; invalid input returns 2; any inventoried XLSX formula returns 3. File checks do not prove safety. The technical contracts and limits references are in English.
 
-## Where it is going
+## Limits
 
 - No formula interpretation, business-rule YAML, circular-reference detection, human rule review or decision ledger. CSV fields are literal text.
 
